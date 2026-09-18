@@ -9,7 +9,7 @@ from underwriting.engine import sanitize_hitl_input
 from underwriting.errors import describe_error
 from underwriting.runtime import check_connection
 from underwriting.reviewer import sample_text, review_context
-from underwriting.presentation import dashboard, evidence_rows, finding_rows, active_workspace, reference_payload
+from underwriting.presentation import dashboard, evidence_rows, findings_report, active_workspace, reference_payload
 
 
 def load_case(case_id):
@@ -40,7 +40,7 @@ def render(session):
             gr.update(interactive=kind == 'HUMAN_REVIEW'),
             {'latest_review': report.get('critic_result'), 'review_history': report.get('critic_history', [])},
             gr.update(selected=active_workspace(session.result, pending)),
-            evidence_rows(pending), finding_rows(session.result),
+            evidence_rows(pending), findings_report(session.result, pending),
             (report.get('critic_result') or {}).get('review_summary', 'Critic review has not completed.'),
             gr.update(visible=bool(pending.get('validation_errors'))))
 
@@ -169,6 +169,33 @@ body, .gradio-container {background: #f5f7f8 !important;}
  .desk-header h1 {font-size:39px;}
  #workspaces > .tabitem {padding:20px 0 !important;}
 }
+
+/* A single reading surface for the review, with supporting evidence on demand. */
+.review-verdict {padding:6px 0 22px; margin-bottom:4px;}
+.verdict-heading > span {font-size:11px; color:#4a6575; letter-spacing:.08em;}
+.verdict-heading h2 {font-size:30px; font-weight:400; color:#075476; margin:8px 0;}
+.verdict-heading p {font-size:13px; color:#627581; margin:0 0 20px;}
+.decision-record {display:flex; flex-wrap:wrap; gap:15px 30px; margin:0; padding-top:14px; border-top:1px solid #d7e0e5;}
+.decision-record dt {font-size:10px; color:#657b88; letter-spacing:.04em;}
+.decision-record dd {margin:5px 0 0; font-size:14px; color:#304d5e;}
+.findings-report, .findings-empty {background:#fff; padding:26px 30px; border:1px solid #dce4e9; margin-bottom:18px;}
+.findings-report > h2, .findings-empty h2 {margin:0 0 24px !important;}
+.finding-section {padding:0 0 22px; margin:0 0 22px; border-bottom:1px solid #e0e6ea;}
+.finding-section h3 {font-size:18px; font-weight:600; margin:0 0 7px;}
+.finding-section h3 span {font-size:13px; color:#768894; font-weight:400; margin-left:8px;}
+.finding-intro, .finding-none {font-size:14px; color:#617783; margin:0; line-height:1.6;}
+.finding-section ol {padding-left:21px; margin:16px 0 0;}
+.finding-section li {padding:0 0 18px 5px; line-height:1.6; font-size:15px;}
+.finding-section li:last-child {padding-bottom:0;}
+.finding-section li > p {margin:0 0 7px; color:#243f50;}
+.finding-section details {font-size:12px; color:#527083;}
+.finding-section summary {cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
+.finding-section details dl {background:#f2f6f8; padding:12px 15px; margin:10px 0 0;}
+.finding-section details dt {font-weight:600; margin-top:5px;}
+.finding-section details dd {margin:3px 0 8px; overflow-wrap:anywhere; white-space:pre-wrap;}
+.finding-footnote {font-size:12px; line-height:1.6; color:#70818b; margin:0;}
+.evidence-notice {border-left:3px solid #b3862c; padding-left:16px;}
+@media(max-width:760px) {.findings-report,.findings-empty {padding:20px 17px;} .decision-record {gap:15px 20px;}}
 """.replace('__HERO_URL__', '/gradio_api/file=' + (ASSET_DIR / 'underwriting-hero.png').as_posix())
 
 THEME = gr.themes.Base(primary_hue='sky', secondary_hue='amber', neutral_hue='slate',
@@ -222,10 +249,9 @@ def build_app():
                     errors = gr.Textbox(label='Action required — correct your submission', interactive=False)
                 with gr.Tabs(selected='ai', elem_id='workspaces') as workspaces:
                     with gr.Tab('AI assessment', id='ai'):
-                        gr.Markdown('## AI recommendation and supporting findings\nReview the validated findings and specialist reports before recording your decision.')
-                        findings = gr.Dataframe(headers=['Finding type', 'Description', 'Evidence', 'Policy reference'], datatype=['str'] * 4, interactive=False, label='Validated findings', wrap=True)
-                        gr.Markdown('An empty table means no validated findings in these categories. A risk score of zero does not mean risk-free. Closing conditions are separate from requests needed to complete the analysis.')
-                        critic_summary = gr.Textbox(label='Critic review — quality check of all four specialists', lines=4, interactive=False)
+                        findings = gr.HTML(findings_report())
+                        with gr.Accordion('Quality review summary', open=False):
+                            critic_summary = gr.Textbox(label='Critic review', lines=4, interactive=False)
                         with gr.Accordion('Read specialist reports', open=False):
                             analyses = gr.Textbox(label='Credit, income, assets and collateral', lines=18, interactive=False)
                         with gr.Accordion('Critic review details and correction history', open=False):

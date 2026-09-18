@@ -25,3 +25,17 @@ def test_reference_input_supports_single_and_multiple_findings():
 
 def test_dashboard_escapes_case_identifier():
     assert '<script>' not in dashboard({'case_id': '<script>alert(1)</script>'})
+
+
+def test_findings_report_escapes_user_supplied_content():
+    from underwriting.presentation import findings_report
+    markup = findings_report({'case_id': 'CASE-2', 'conditions': [{
+        'description': '<script>alert(1)</script>',
+        'evidence': '<img src=x onerror=alert(1)>',
+        'policy_reference': '<b>Policy</b>',
+    }]})
+    assert '<script>' not in markup
+    assert '<img' not in markup
+    assert '&lt;script&gt;' in markup
+    assert '&lt;b&gt;Policy&lt;/b&gt;' in markup
+    assert 'Conditions to clear' in markup

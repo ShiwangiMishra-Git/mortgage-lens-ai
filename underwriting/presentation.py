@@ -15,9 +15,9 @@ def dashboard(state=None, pending=None):
     elif blocked:
         title, action, tone = 'AI recommendation blocked', 'Unresolved analysis or Critic review errors require underwriter attention. No AI recommendation was produced. Inspect the Critic details and review brief.', 'action'
     elif kind == 'INFORMATION_COLLECTION':
-        title, action, tone = 'Additional evidence needed', 'Action: provide the requested information and document references in Additional evidence.', 'action'
+        title, action, tone = 'Additional evidence needed', 'Action: provide the requested information and document references in the Evidence tab.', 'action'
     elif kind == 'HUMAN_REVIEW':
-        title, action, tone = 'Waiting for the underwriter', 'Action: review the AI findings, then enter and submit your decision in Underwriter workspace.', 'action'
+        title, action, tone = 'Waiting for the underwriter', 'Action: review the AI findings, then enter and submit your decision in the Your decision tab.', 'action'
     else:
         title, action, tone = 'Ready to analyze', 'Choose an application and select Run AI analysis.', 'ready'
     if state.get('case_id'):
@@ -30,12 +30,50 @@ def dashboard(state=None, pending=None):
     critic = (state.get('critic_result') or {}).get('status', 'Not run')
     score = state.get('risk_score')
     score = 'Pending' if score is None else str(score)
-    return f'''<div class="status-banner {tone}"><strong>{escape(title)}</strong><p>{escape(action)}</p></div>
-<div class="decision-cards">
-<section class="decision-card ai-card"><span>AI RECOMMENDATION</span><h2>{escape(ai)}</h2><p>Advisory result · Critic: {escape(critic.replace('_', ' ').title())}</p></section>
-<section class="decision-card human-card"><span>UNDERWRITER DECISION</span><h2>{escape(human)}</h2><p>Recorded only after you submit a valid review</p></section>
-<section class="decision-card final-card"><span>FINAL OUTCOME</span><h2>{escape(final)}</h2><p>Compensable risk score: {escape(score)}</p></section>
-</div>'''
+    heading = f'<div class="status-banner {tone}"><strong>{escape(title)}</strong><p>{escape(action)}</p></div>'
+    if not state.get('case_id'):
+        return heading
+    return heading + f'''<section class="review-verdict" aria-label="Case decision summary">
+<div class="verdict-heading"><span>AI RECOMMENDATION</span><h2>{escape(ai)}</h2>
+<p>Advisory recommendation · Quality review: {escape(critic.replace('_', ' ').title())}</p></div>
+<dl class="decision-record"><div><dt>UNDERWRITER DECISION</dt><dd>{escape(human)}</dd></div>
+<div><dt>FINAL OUTCOME</dt><dd>{escape(final)}</dd></div>
+<div><dt>Compensable risk score</dt><dd>{escape(score)}</dd></div></dl></section>'''
+
+
+def findings_report(state=None, pending=None):
+    """Readable, escaped findings with policy/evidence available on demand."""
+    state, pending = state or {}, pending or {}
+    if not state.get('case_id'):
+        return '<div class="findings-empty"><h2>Case review</h2><p>Select an application and run the analysis. The findings and required actions will appear here.</p></div>'
+    groups = [
+        ('policy_violations', 'Policy violations', 'Requirements this application does not meet.', 'No validated policy violations recorded.'),
+        ('conditions', 'Conditions to clear', 'Actions required before closing.', 'No closing conditions recorded.'),
+        ('risk_flags', 'Other risk considerations', 'Validated risks to consider in your decision.', 'No compensable risk flags were validated.'),
+    ]
+    output = ['<article class="findings-report"><h2>Findings &amp; required actions</h2>']
+    for field, title, description, empty in groups:
+        items = state.get(field) or []
+        output.append(f'<section class="finding-section"><h3>{escape(title)} <span>{len(items)}</span></h3>')
+        if not items:
+            output.append(f'<p class="finding-none">{escape(empty)}</p></section>')
+            continue
+        output.append(f'<p class="finding-intro">{escape(description)}</p><ol>')
+        for item in items:
+            text = escape(str(item.get('description') or 'Review this finding.'))
+            policy = escape(str(item.get('policy_reference') or 'Not specified'))
+            evidence = escape(str(item.get('evidence') or 'Not supplied'))
+            output.append(f'<li><p>{text}</p><details><summary>Evidence &amp; policy reference</summary><dl><dt>Evidence</dt><dd>{evidence}</dd><dt>Policy</dt><dd>{policy}</dd></dl></details></li>')
+        output.append('</ol></section>')
+    if pending.get('interrupt_type') == 'INFORMATION_COLLECTION':
+        items = pending.get('pending_items') or []
+        output.append('<section class="finding-section evidence-notice"><h3>Evidence still needed</h3><p>Complete the requests in the Evidence tab before a recommendation can be made.</p><ul>')
+        for item in items:
+            output.append('<li>' + escape(str(item.get('description') or 'Review the evidence request.')) + '</li>')
+        output.append('</ul></section>')
+    output.append('<p class="finding-footnote">Conditions, policy violations and unresolved evidence are assessed separately from the risk score. A score of zero does not mean risk-free.</p></article>')
+    return ''.join(output)
+
 
 
 def evidence_rows(pending):
