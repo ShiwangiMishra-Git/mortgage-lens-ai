@@ -1,0 +1,279 @@
+{
+  "latest_review": {
+    "ambiguity_reviews": [],
+    "confirmed_observations": [
+      "The borrower has a credit score of 680, which is classified as 'Good' according to the provided assessment.",
+      "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+      "The borrower has a history of one late payment in the last 12 months and two late payments in the last 24 months.",
+      "The recent late payment occurred 10 months ago due to a payment processing error, while the other late payment was 30 days late 18 months ago during a job transition.",
+      "The borrower has no collections, which is favorable.",
+      "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+      "After accounting for the down payment, the borrower will have $18,000 remaining to cover the closing costs of $8,000.",
+      "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program.",
+      "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+      "This LTV is within acceptable limits for a conventional loan, which typically allows for a maximum of 95% LTV for primary residences.",
+      "The property is classified as C3, indicating an average condition, and requires $3,500 in repairs, specifically minor roof repairs and an electrical panel update.",
+      "The condominium project status is approved, which meets the requirement for financing."
+    ],
+    "cross_agent_issues": [
+      {
+        "affected_agents": [
+          "asset"
+        ],
+        "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding, which is consistent with the evidence provided.",
+        "conflicting_values": [
+          "Pending verification for the $9,500 deposit"
+        ],
+        "report_excerpt_id": "ASSET-0028",
+        "required_change": "Clarify that the $9,500 deposit requires sourcing documentation as it is pending verification.",
+        "evidence_id": "E0015",
+        "feedback": "The report should explicitly state that the $9,500 deposit is pending verification and requires sourcing documentation.",
+        "evidence_path": "sanitized_data.assets.recent_deposits.1.verification_status",
+        "evidence_value": "\"PENDING\"",
+        "report_quote": "- The $8,000 deposit on 2024-12-20 is sourced and verified with the document reference DOC-BONUS-MTG-2025-002-001, satisfying the sourcing requirement."
+      },
+      {
+        "affected_agents": [
+          "credit"
+        ],
+        "description": "The report states that a letter of explanation for the recent late payment is required to clarify the circumstances surrounding it, which aligns with the deterministic finding.",
+        "conflicting_values": [
+          "Letter of explanation required for recent late payment"
+        ],
+        "report_excerpt_id": "CREDIT-0009",
+        "required_change": "Include the requirement for a letter of explanation for the recent late payment in the summary of findings.",
+        "evidence_id": "E0095",
+        "feedback": "The report should emphasize the need for a letter of explanation for the recent late payment.",
+        "evidence_path": "final_findings.0.description",
+        "evidence_value": "\"Provide the required letter of explanation for the recent late payment.\"",
+        "report_quote": "A letter of explanation for the recent late payment is required to clarify the circumstances surrounding it."
+      },
+      {
+        "affected_agents": [
+          "collateral"
+        ],
+        "description": "The report indicates that the necessary repairs are to be completed prior to closing or establish a lender-approved repair holdback, which is consistent with the deterministic finding.",
+        "conflicting_values": [
+          "Completion of repairs required before closing"
+        ],
+        "report_excerpt_id": "COLLATER-0041",
+        "required_change": "Reiterate that the necessary repairs must be completed before closing or establish a lender-approved repair holdback.",
+        "evidence_id": "E0117",
+        "feedback": "The report should clearly state the requirement for completing repairs or establishing a repair holdback.",
+        "evidence_path": "final_findings.2.description",
+        "evidence_value": "\"Complete the documented minor property repairs before closing or establish a lender-approved repair holdback, followed by completion verification.\""
+      }
+    ],
+    "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+    "validation_errors": [
+      "Correction 3: choose a report_excerpt_id from the current REPORT EXCERPT CATALOG."
+    ],
+    "status": "FAILED"
+  },
+  "review_history": [
+    {
+      "ambiguity_reviews": [
+        {
+          "finding_id": "COLLATERAL-A001",
+          "source_agent": "collateral",
+          "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+          "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+          "feedback": "The determination of whether the required repairs impact safety, soundness, or structural integrity requires further evidence or expert judgment.",
+          "affected_agents": [
+            "collateral"
+          ]
+        }
+      ],
+      "confirmed_observations": [
+        "The borrower has a credit score of 680, which is above the minimum requirement for conventional loans (620).",
+        "The borrower has no bankruptcies or foreclosures.",
+        "The borrower has two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+        "The borrower has no collections.",
+        "The borrower has a DTI ratio of 39.89%, which is within acceptable limits for a conventional loan.",
+        "The borrower has 3.8 months of reserves, exceeding the required 2 months for a primary residence under a conventional loan program."
+      ],
+      "cross_agent_issues": [],
+      "review_summary": "The review found no actionable material errors in the reports. However, there is an ambiguity regarding the required repairs and their impact on safety and structural integrity, which requires further evidence.",
+      "validation_errors": [],
+      "status": "MATERIAL_EVIDENCE_REQUIRED"
+    },
+    {
+      "ambiguity_reviews": [],
+      "confirmed_observations": [
+        "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+        "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+        "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+        "The borrower will have $10,000 remaining after closing costs, indicating sufficient funds remain after fulfilling closing obligations.",
+        "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program.",
+        "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%, which is within acceptable limits for a conventional loan."
+      ],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding, which is consistent with the evidence provided.",
+          "conflicting_values": [
+            "Pending verification for the $9,500 deposit"
+          ],
+          "report_excerpt_id": "ASSET-0026",
+          "required_change": "Clarify that the $9,500 deposit requires sourcing documentation as it is above the threshold of $1,000 and is currently pending verification.",
+          "evidence_id": "E0106",
+          "feedback": "The report should explicitly state that the $9,500 deposit requires sourcing documentation.",
+          "evidence_path": "final_findings.1.description",
+          "evidence_value": "\"Large or aggregate deposits require sourcing documentation.\"",
+          "report_quote": "- The $8,000 deposit on 2024-12-20 is sourced and verified with the document reference DOC-BONUS-MTG-2025-002-001, satisfying the sourcing requirement."
+        },
+        {
+          "affected_agents": [
+            "credit"
+          ],
+          "description": "The report indicates that the borrower has a history of two late payments within the last 24 months, which is consistent with the evidence provided.",
+          "conflicting_values": [
+            "Two late payments in 24 months"
+          ],
+          "report_excerpt_id": "CREDIT-0004",
+          "required_change": "Clarify that the borrower has one late payment in the last 12 months and two in the last 24 months, which is not a contradiction but a fact that needs to be clearly stated.",
+          "evidence_id": "E0024",
+          "feedback": "The report should accurately reflect the late payment history without implying a contradiction.",
+          "evidence_path": "sanitized_data.credit_history.late_payments_12mo",
+          "evidence_value": "1",
+          "report_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition."
+        }
+      ],
+      "review_summary": "The review found no actionable material errors remaining. All specialists provided consistent and complete analyses based on the evidence catalog and report excerpts.",
+      "validation_errors": [],
+      "status": "CORRECTIONS_REQUIRED"
+    },
+    {
+      "ambiguity_reviews": [],
+      "confirmed_observations": [
+        "The borrower has a credit score of 680, which is classified as 'Good' according to the provided assessment.",
+        "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+        "The borrower has a history of one late payment in the last 12 months and two late payments in the last 24 months.",
+        "The recent late payment occurred 10 months ago due to a payment processing error, while the other late payment was 30 days late 18 months ago during a job transition.",
+        "The borrower has no collections, which is favorable.",
+        "The income from the current employer is stable, but the bonus structure is uncertain, as the employer has indicated that the bonus for 2024 is not guaranteed.",
+        "The DTI ratio of 39.89% is within acceptable limits for a conventional loan, as is the housing expense ratio of 27.37%.",
+        "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+        "The borrower will have $10,000 remaining after closing costs, indicating sufficient funds remain after fulfilling closing obligations.",
+        "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program.",
+        "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+        "The property is classified as C3, indicating an average condition, and requires $3,500 in repairs, specifically minor roof repairs and an electrical panel update.",
+        "The condominium project status is approved, which meets the requirement for financing."
+      ],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "asset",
+            "credit"
+          ],
+          "description": "The report states that the borrower has a history of one late payment in the last 12 months, but the asset report indicates that a letter of explanation for the recent late payment is required to clarify the circumstances surrounding it.",
+          "conflicting_values": [
+            "One late payment in the last 12 months",
+            "Letter of explanation required for recent late payment"
+          ],
+          "report_excerpt_id": "CREDIT-0004",
+          "required_change": "Clarify that the letter of explanation is required due to the recent late payment that occurred 10 months ago, which is consistent with the credit report findings.",
+          "evidence_id": "E0095",
+          "feedback": "The requirement for a letter of explanation is consistent with the findings of one late payment in the last 12 months.",
+          "evidence_path": "final_findings.0.description",
+          "evidence_value": "\"Provide the required letter of explanation for the recent late payment.\""
+        },
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The asset report indicates that the $9,500 deposit on 2024-11-15 is pending verification, while the credit report does not mention this pending status, leading to a lack of clarity on the sourcing requirement.",
+          "conflicting_values": [
+            "Pending verification for the $9,500 deposit",
+            "No mention of pending status in credit report"
+          ],
+          "report_excerpt_id": "ASSET-0028",
+          "required_change": "Include the pending verification status for the $9,500 deposit in the credit report to ensure consistency across reports.",
+          "evidence_id": "E0106",
+          "feedback": "The sourcing requirement for the $9,500 deposit must be acknowledged in the credit report.",
+          "evidence_path": "final_findings.1.description",
+          "evidence_value": "\"Large or aggregate deposits require sourcing documentation.\"",
+          "report_quote": "- The $8,000 deposit on 2024-12-20 is sourced and verified with the document reference DOC-BONUS-MTG-2025-002-001, satisfying the sourcing requirement."
+        }
+      ],
+      "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+      "validation_errors": [
+        "Correction 1: name exactly one specialist matching the selected report excerpt owner."
+      ],
+      "status": "FAILED"
+    },
+    {
+      "ambiguity_reviews": [],
+      "confirmed_observations": [
+        "The borrower has a credit score of 680, which is classified as 'Good' according to the provided assessment.",
+        "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+        "The borrower has a history of one late payment in the last 12 months and two late payments in the last 24 months.",
+        "The recent late payment occurred 10 months ago due to a payment processing error, while the other late payment was 30 days late 18 months ago during a job transition.",
+        "The borrower has no collections, which is favorable.",
+        "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+        "After accounting for the down payment, the borrower will have $18,000 remaining to cover the closing costs of $8,000.",
+        "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program.",
+        "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+        "This LTV is within acceptable limits for a conventional loan, which typically allows for a maximum of 95% LTV for primary residences.",
+        "The property is classified as C3, indicating an average condition, and requires $3,500 in repairs, specifically minor roof repairs and an electrical panel update.",
+        "The condominium project status is approved, which meets the requirement for financing."
+      ],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding, which is consistent with the evidence provided.",
+          "conflicting_values": [
+            "Pending verification for the $9,500 deposit"
+          ],
+          "report_excerpt_id": "ASSET-0028",
+          "required_change": "Clarify that the $9,500 deposit requires sourcing documentation as it is pending verification.",
+          "evidence_id": "E0015",
+          "feedback": "The report should explicitly state that the $9,500 deposit is pending verification and requires sourcing documentation.",
+          "evidence_path": "sanitized_data.assets.recent_deposits.1.verification_status",
+          "evidence_value": "\"PENDING\"",
+          "report_quote": "- The $8,000 deposit on 2024-12-20 is sourced and verified with the document reference DOC-BONUS-MTG-2025-002-001, satisfying the sourcing requirement."
+        },
+        {
+          "affected_agents": [
+            "credit"
+          ],
+          "description": "The report states that a letter of explanation for the recent late payment is required to clarify the circumstances surrounding it, which aligns with the deterministic finding.",
+          "conflicting_values": [
+            "Letter of explanation required for recent late payment"
+          ],
+          "report_excerpt_id": "CREDIT-0009",
+          "required_change": "Include the requirement for a letter of explanation for the recent late payment in the summary of findings.",
+          "evidence_id": "E0095",
+          "feedback": "The report should emphasize the need for a letter of explanation for the recent late payment.",
+          "evidence_path": "final_findings.0.description",
+          "evidence_value": "\"Provide the required letter of explanation for the recent late payment.\"",
+          "report_quote": "A letter of explanation for the recent late payment is required to clarify the circumstances surrounding it."
+        },
+        {
+          "affected_agents": [
+            "collateral"
+          ],
+          "description": "The report indicates that the necessary repairs are to be completed prior to closing or establish a lender-approved repair holdback, which is consistent with the deterministic finding.",
+          "conflicting_values": [
+            "Completion of repairs required before closing"
+          ],
+          "report_excerpt_id": "COLLATER-0041",
+          "required_change": "Reiterate that the necessary repairs must be completed before closing or establish a lender-approved repair holdback.",
+          "evidence_id": "E0117",
+          "feedback": "The report should clearly state the requirement for completing repairs or establishing a repair holdback.",
+          "evidence_path": "final_findings.2.description",
+          "evidence_value": "\"Complete the documented minor property repairs before closing or establish a lender-approved repair holdback, followed by completion verification.\""
+        }
+      ],
+      "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+      "validation_errors": [
+        "Correction 3: choose a report_excerpt_id from the current REPORT EXCERPT CATALOG."
+      ],
+      "status": "FAILED"
+    }
+  ]
+}

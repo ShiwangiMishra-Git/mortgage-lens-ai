@@ -1,0 +1,466 @@
+{
+  "latest_review": {
+    "ambiguity_reviews": [
+      {
+        "finding_id": "COLLATERAL-A001",
+        "source_agent": "collateral",
+        "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+        "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+        "feedback": "The assessment of property repairs requires a judgment call regarding safety, soundness, and structural impact, which is currently ambiguous without further evidence to clarify the necessary repairs and their implications on the property condition.",
+        "affected_agents": [
+          "collateral"
+        ]
+      }
+    ],
+    "confirmed_observations": [],
+    "cross_agent_issues": [
+      {
+        "affected_agents": [
+          "collateral"
+        ],
+        "description": "The report states that the absence of a condo project approval is a significant concern, as it is required for financing condominiums. However, the finding indicates that the condo project status is missing, which is consistent with the report's assessment of the collateral risk as Medium due to the lack of project approval.",
+        "conflicting_values": [
+          "The absence of a condo project approval is a significant concern, as it is required for financing condominiums.",
+          "The required repairs, totaling $3,500, include minor roof repairs and an electrical panel update, which are necessary to meet minimum habitability and safety standards."
+        ],
+        "report_excerpt_id": "COLLATERAL-0038",
+        "required_change": "Ensure that the report reflects the need for condo project approval as a condition for financing, and clarify the implications of the required repairs on the overall collateral assessment.",
+        "evidence_id": "E0115",
+        "feedback": "The report should clarify the relationship between the required repairs and the lack of condo project approval, as both factors contribute to the overall risk assessment.",
+        "counterpart_excerpt_id": "COLLATERAL-0037",
+        "shared_fact": "The property is classified as a condominium and requires project approval for financing.",
+        "evidence_path": "final_findings.2.evidence",
+        "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+        "report_quote": "The absence of a condo project approval is a significant concern, as it is required for financing condominiums."
+      }
+    ],
+    "phase_reviews": [
+      {
+        "phase": "credit",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The report contains material errors regarding the assessment of late payments and the need for a letter of explanation. The findings must be corrected to align with the evidence provided.",
+        "assessment": "MATERIAL_ERROR",
+        "missing_information": [
+          "The report must clarify the requirement for a letter of explanation for the recent late payment, as indicated in the evidence."
+        ]
+      },
+      {
+        "phase": "income",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The income report is consistent with the provided evidence and policy context. No material errors or missing information were identified during the review process.",
+        "assessment": "CONSISTENT",
+        "missing_information": []
+      },
+      {
+        "phase": "asset",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The report contains material errors and missing information that need to be addressed. Specifically, there are discrepancies regarding the verification of recent deposits and the sourcing documentation required for large deposits. Additionally, the assessment of collateral must align with the corrections and missing information identified in the previous review.",
+        "assessment": "MATERIAL_ERROR",
+        "missing_information": [
+          "Sourcing documentation for the $9,500 deposit on 2024-11-15 is required to satisfy asset documentation requirements."
+        ]
+      },
+      {
+        "phase": "collateral",
+        "ambiguity_reviews": [
+          {
+            "finding_id": "COLLATERAL-A001",
+            "source_agent": "collateral",
+            "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+            "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+            "feedback": "The assessment of property repairs requires a judgment call regarding safety, soundness, and structural impact, which is currently ambiguous without further evidence to clarify the necessary repairs and their implications on the property condition.",
+            "affected_agents": [
+              "collateral"
+            ]
+          }
+        ],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The review identified an ambiguity regarding the judgment required for property repairs, which needs further evidence to clarify the safety and structural implications of the required repairs. No material errors or missing information were found in the collateral report itself, but the ambiguity requires resolution before proceeding.",
+        "assessment": "MISSING_INFORMATION",
+        "missing_information": [
+          "Further evidence regarding the safety and structural implications of the required repairs on the property."
+        ]
+      },
+      {
+        "phase": "cross_agent",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [
+          {
+            "affected_agents": [
+              "collateral"
+            ],
+            "description": "The report states that the absence of a condo project approval is a significant concern, as it is required for financing condominiums. However, the finding indicates that the condo project status is missing, which is consistent with the report's assessment of the collateral risk as Medium due to the lack of project approval.",
+            "conflicting_values": [
+              "The absence of a condo project approval is a significant concern, as it is required for financing condominiums.",
+              "The required repairs, totaling $3,500, include minor roof repairs and an electrical panel update, which are necessary to meet minimum habitability and safety standards."
+            ],
+            "report_excerpt_id": "COLLATERAL-0038",
+            "required_change": "Ensure that the report reflects the need for condo project approval as a condition for financing, and clarify the implications of the required repairs on the overall collateral assessment.",
+            "evidence_id": "E0115",
+            "feedback": "The report should clarify the relationship between the required repairs and the lack of condo project approval, as both factors contribute to the overall risk assessment.",
+            "counterpart_excerpt_id": "COLLATERAL-0037",
+            "shared_fact": "The property is classified as a condominium and requires project approval for financing.",
+            "evidence_path": "final_findings.2.evidence",
+            "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+            "report_quote": "The absence of a condo project approval is a significant concern, as it is required for financing condominiums."
+          }
+        ],
+        "review_summary": "The review identified a cross-agent issue regarding the assessment of collateral risk due to the absence of condo project approval and required repairs. The report needs to clarify the implications of these factors on the overall risk assessment.",
+        "assessment": "MATERIAL_ERROR",
+        "missing_information": []
+      }
+    ],
+    "correction_assessments": [],
+    "unresolved_review_items": [
+      {
+        "source": "credit",
+        "description": "The report must clarify the requirement for a letter of explanation for the recent late payment, as indicated in the evidence."
+      },
+      {
+        "source": "asset",
+        "description": "Sourcing documentation for the $9,500 deposit on 2024-11-15 is required to satisfy asset documentation requirements."
+      },
+      {
+        "source": "collateral",
+        "description": "Further evidence regarding the safety and structural implications of the required repairs on the property."
+      }
+    ],
+    "validation_errors": [
+      "credit: assessment must agree with corrections and missing information (MISSING_INFORMATION).",
+      "asset: assessment must agree with corrections and missing information (MISSING_INFORMATION).",
+      "Correction 1: cross-agent conflict requires excerpts from two different specialists."
+    ],
+    "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+    "status": "FAILED"
+  },
+  "review_history": [
+    {
+      "ambiguity_reviews": [
+        {
+          "finding_id": "COLLATERAL-A001",
+          "source_agent": "collateral",
+          "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+          "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+          "feedback": "The required repairs of $3,500 for minor roof repairs and an electrical panel update raise concerns about safety and soundness. A judgment is needed to determine if these repairs impact the property's structural integrity and habitability, which is not currently addressed in the report. Additional evidence regarding the safety implications of these repairs is required to assess the overall risk accurately.",
+          "affected_agents": [
+            "collateral"
+          ]
+        }
+      ],
+      "confirmed_observations": [
+        "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+        "The borrower has no bankruptcies or foreclosures, which is favorable.",
+        "The borrower has no collections, which is a positive aspect of their credit profile.",
+        "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+        "The closing costs are $8,000, which means the borrower will have $10,000 left after closing obligations.",
+        "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+      ],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding.",
+          "conflicting_values": [
+            "Pending verification for the November deposit indicates that additional documentation is needed to fully satisfy the asset documentation requirements for that deposit."
+          ],
+          "report_excerpt_id": "ASSET-0029",
+          "required_change": "The report should state that the $9,500 deposit requires sourcing documentation to satisfy the requirement.",
+          "evidence_id": "E0104",
+          "feedback": "The report correctly identifies the need for sourcing documentation for the pending deposit.",
+          "evidence_path": "final_findings.1.evidence",
+          "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+          "report_quote": "- The $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding."
+        },
+        {
+          "affected_agents": [
+            "asset",
+            "collateral"
+          ],
+          "description": "The asset report states that the $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation, while the collateral report indicates that the absence of condo project approval is a significant concern, which may relate to the verification of the deposit.",
+          "conflicting_values": [
+            "The $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation.",
+            "The absence of a condo project approval is a significant concern."
+          ],
+          "report_excerpt_id": "ASSET-0029",
+          "required_change": "Clarify the relationship between the pending verification of the deposit and the condo project approval status, as both are critical for the underwriting process.",
+          "evidence_id": "E0104",
+          "feedback": "The pending verification of the deposit and the lack of condo project approval may indicate a broader issue with asset verification and collateral eligibility.",
+          "counterpart_excerpt_id": "COLLATERAL-0038",
+          "shared_fact": "The $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation.",
+          "evidence_path": "final_findings.1.evidence",
+          "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\""
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "credit",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+            "The borrower has no bankruptcies or foreclosures, which is favorable.",
+            "The borrower has no collections, which is a positive aspect of their credit profile."
+          ],
+          "cross_agent_issues": [],
+          "review_summary": "The credit report indicates a good credit score but highlights concerns regarding recent late payments. The borrower has one late payment in the last 12 months and two in the last 24 months, which is consistent with the provided evidence. A letter of explanation for the recent late payment is required as per the findings.",
+          "assessment": "CONSISTENT",
+          "missing_information": []
+        },
+        {
+          "phase": "income",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The income profile for the borrower shows a stable income from TechStart LLC, with a total of 6.5 years of employment history. However, there is a noted employment gap and uncertainty regarding the bonus structure, which may affect long-term income stability. The DTI ratio and housing expense ratio are within acceptable limits for a conventional loan, but the employment history and bonus income uncertainty present risks that need to be considered in the underwriting process.",
+          "assessment": "CONSISTENT",
+          "missing_information": []
+        },
+        {
+          "phase": "asset",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+            "The closing costs are $8,000, which means the borrower will have $10,000 left after closing obligations.",
+            "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+          ],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "asset"
+              ],
+              "description": "The $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding.",
+              "conflicting_values": [
+                "Pending verification for the November deposit indicates that additional documentation is needed to fully satisfy the asset documentation requirements for that deposit."
+              ],
+              "report_excerpt_id": "ASSET-0029",
+              "required_change": "The report should state that the $9,500 deposit requires sourcing documentation to satisfy the requirement.",
+              "evidence_id": "E0104",
+              "feedback": "The report correctly identifies the need for sourcing documentation for the pending deposit.",
+              "evidence_path": "final_findings.1.evidence",
+              "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+              "report_quote": "- The $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding."
+            }
+          ],
+          "review_summary": "The asset report is largely consistent with the evidence provided, but there is a material error regarding the verification status of the $9,500 deposit that requires correction.",
+          "assessment": "MATERIAL_ERROR",
+          "missing_information": []
+        },
+        {
+          "phase": "collateral",
+          "ambiguity_reviews": [
+            {
+              "finding_id": "COLLATERAL-A001",
+              "source_agent": "collateral",
+              "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+              "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+              "feedback": "The required repairs of $3,500 for minor roof repairs and an electrical panel update raise concerns about safety and soundness. A judgment is needed to determine if these repairs impact the property's structural integrity and habitability, which is not currently addressed in the report. Additional evidence regarding the safety implications of these repairs is required to assess the overall risk accurately.",
+              "affected_agents": [
+                "collateral"
+              ]
+            }
+          ],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The review identified an ambiguity regarding the required repairs and their implications for safety and structural integrity. Additional evidence is needed to clarify the impact of these repairs on the property's eligibility as collateral.",
+          "assessment": "MATERIAL_ERROR",
+          "missing_information": [
+            "Evidence regarding the safety implications of the required repairs."
+          ]
+        },
+        {
+          "phase": "cross_agent",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "asset",
+                "collateral"
+              ],
+              "description": "The asset report states that the $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation, while the collateral report indicates that the absence of condo project approval is a significant concern, which may relate to the verification of the deposit.",
+              "conflicting_values": [
+                "The $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation.",
+                "The absence of a condo project approval is a significant concern."
+              ],
+              "report_excerpt_id": "ASSET-0029",
+              "required_change": "Clarify the relationship between the pending verification of the deposit and the condo project approval status, as both are critical for the underwriting process.",
+              "evidence_id": "E0104",
+              "feedback": "The pending verification of the deposit and the lack of condo project approval may indicate a broader issue with asset verification and collateral eligibility.",
+              "counterpart_excerpt_id": "COLLATERAL-0038",
+              "shared_fact": "The $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation.",
+              "evidence_path": "final_findings.1.evidence",
+              "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\""
+            }
+          ],
+          "review_summary": "The review identified a cross-agent issue regarding the pending verification of a deposit and the lack of condo project approval, which may impact the underwriting process.",
+          "assessment": "MATERIAL_ERROR",
+          "missing_information": []
+        }
+      ],
+      "correction_assessments": [],
+      "unresolved_review_items": [
+        {
+          "source": "collateral",
+          "description": "Evidence regarding the safety implications of the required repairs."
+        }
+      ],
+      "validation_errors": [
+        "collateral: assessment must agree with corrections and missing information (MISSING_INFORMATION).",
+        "Correction 2: name exactly one specialist matching the selected report excerpt owner.",
+        "Correction 2: cross-agent conflict requires excerpts from two different specialists."
+      ],
+      "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+      "status": "FAILED"
+    },
+    {
+      "ambiguity_reviews": [
+        {
+          "finding_id": "COLLATERAL-A001",
+          "source_agent": "collateral",
+          "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+          "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+          "feedback": "The assessment of property repairs requires a judgment call regarding safety, soundness, and structural impact, which is currently ambiguous without further evidence to clarify the necessary repairs and their implications on the property condition.",
+          "affected_agents": [
+            "collateral"
+          ]
+        }
+      ],
+      "confirmed_observations": [],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "collateral"
+          ],
+          "description": "The report states that the absence of a condo project approval is a significant concern, as it is required for financing condominiums. However, the finding indicates that the condo project status is missing, which is consistent with the report's assessment of the collateral risk as Medium due to the lack of project approval.",
+          "conflicting_values": [
+            "The absence of a condo project approval is a significant concern, as it is required for financing condominiums.",
+            "The required repairs, totaling $3,500, include minor roof repairs and an electrical panel update, which are necessary to meet minimum habitability and safety standards."
+          ],
+          "report_excerpt_id": "COLLATERAL-0038",
+          "required_change": "Ensure that the report reflects the need for condo project approval as a condition for financing, and clarify the implications of the required repairs on the overall collateral assessment.",
+          "evidence_id": "E0115",
+          "feedback": "The report should clarify the relationship between the required repairs and the lack of condo project approval, as both factors contribute to the overall risk assessment.",
+          "counterpart_excerpt_id": "COLLATERAL-0037",
+          "shared_fact": "The property is classified as a condominium and requires project approval for financing.",
+          "evidence_path": "final_findings.2.evidence",
+          "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+          "report_quote": "The absence of a condo project approval is a significant concern, as it is required for financing condominiums."
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "credit",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The report contains material errors regarding the assessment of late payments and the need for a letter of explanation. The findings must be corrected to align with the evidence provided.",
+          "assessment": "MATERIAL_ERROR",
+          "missing_information": [
+            "The report must clarify the requirement for a letter of explanation for the recent late payment, as indicated in the evidence."
+          ]
+        },
+        {
+          "phase": "income",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The income report is consistent with the provided evidence and policy context. No material errors or missing information were identified during the review process.",
+          "assessment": "CONSISTENT",
+          "missing_information": []
+        },
+        {
+          "phase": "asset",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The report contains material errors and missing information that need to be addressed. Specifically, there are discrepancies regarding the verification of recent deposits and the sourcing documentation required for large deposits. Additionally, the assessment of collateral must align with the corrections and missing information identified in the previous review.",
+          "assessment": "MATERIAL_ERROR",
+          "missing_information": [
+            "Sourcing documentation for the $9,500 deposit on 2024-11-15 is required to satisfy asset documentation requirements."
+          ]
+        },
+        {
+          "phase": "collateral",
+          "ambiguity_reviews": [
+            {
+              "finding_id": "COLLATERAL-A001",
+              "source_agent": "collateral",
+              "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+              "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+              "feedback": "The assessment of property repairs requires a judgment call regarding safety, soundness, and structural impact, which is currently ambiguous without further evidence to clarify the necessary repairs and their implications on the property condition.",
+              "affected_agents": [
+                "collateral"
+              ]
+            }
+          ],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The review identified an ambiguity regarding the judgment required for property repairs, which needs further evidence to clarify the safety and structural implications of the required repairs. No material errors or missing information were found in the collateral report itself, but the ambiguity requires resolution before proceeding.",
+          "assessment": "MISSING_INFORMATION",
+          "missing_information": [
+            "Further evidence regarding the safety and structural implications of the required repairs on the property."
+          ]
+        },
+        {
+          "phase": "cross_agent",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "collateral"
+              ],
+              "description": "The report states that the absence of a condo project approval is a significant concern, as it is required for financing condominiums. However, the finding indicates that the condo project status is missing, which is consistent with the report's assessment of the collateral risk as Medium due to the lack of project approval.",
+              "conflicting_values": [
+                "The absence of a condo project approval is a significant concern, as it is required for financing condominiums.",
+                "The required repairs, totaling $3,500, include minor roof repairs and an electrical panel update, which are necessary to meet minimum habitability and safety standards."
+              ],
+              "report_excerpt_id": "COLLATERAL-0038",
+              "required_change": "Ensure that the report reflects the need for condo project approval as a condition for financing, and clarify the implications of the required repairs on the overall collateral assessment.",
+              "evidence_id": "E0115",
+              "feedback": "The report should clarify the relationship between the required repairs and the lack of condo project approval, as both factors contribute to the overall risk assessment.",
+              "counterpart_excerpt_id": "COLLATERAL-0037",
+              "shared_fact": "The property is classified as a condominium and requires project approval for financing.",
+              "evidence_path": "final_findings.2.evidence",
+              "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+              "report_quote": "The absence of a condo project approval is a significant concern, as it is required for financing condominiums."
+            }
+          ],
+          "review_summary": "The review identified a cross-agent issue regarding the assessment of collateral risk due to the absence of condo project approval and required repairs. The report needs to clarify the implications of these factors on the overall risk assessment.",
+          "assessment": "MATERIAL_ERROR",
+          "missing_information": []
+        }
+      ],
+      "correction_assessments": [],
+      "unresolved_review_items": [
+        {
+          "source": "credit",
+          "description": "The report must clarify the requirement for a letter of explanation for the recent late payment, as indicated in the evidence."
+        },
+        {
+          "source": "asset",
+          "description": "Sourcing documentation for the $9,500 deposit on 2024-11-15 is required to satisfy asset documentation requirements."
+        },
+        {
+          "source": "collateral",
+          "description": "Further evidence regarding the safety and structural implications of the required repairs on the property."
+        }
+      ],
+      "validation_errors": [
+        "credit: assessment must agree with corrections and missing information (MISSING_INFORMATION).",
+        "asset: assessment must agree with corrections and missing information (MISSING_INFORMATION).",
+        "Correction 1: cross-agent conflict requires excerpts from two different specialists."
+      ],
+      "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+      "status": "FAILED"
+    }
+  ]
+}

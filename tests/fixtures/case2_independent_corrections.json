@@ -1,0 +1,905 @@
+{
+  "latest_review": {
+    "ambiguity_reviews": [],
+    "confirmed_observations": [
+      "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+      "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+      "The absence of collections is a positive aspect of the credit profile.",
+      "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+      "The closing costs are $8,000, which means the borrower will have $10,000 left after closing obligations.",
+      "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+    ],
+    "cross_agent_issues": [
+      {
+        "affected_agents": [
+          "credit"
+        ],
+        "description": "The report states that the borrower has a history of two late payments within the last 24 months, which is consistent with the evidence provided. However, the report also states that this raises concerns about the borrower's payment behavior, which may not be fully justified given the context of the late payments.",
+        "conflicting_values": [
+          "One 30-day late payment 10 months ago due to a payment processing error, resolved",
+          "Another 30-day late payment 18 months ago during job transition"
+        ],
+        "report_excerpt_id": "CREDIT-0005",
+        "required_change": "Revise the statement to clarify that while there are late payments, the context of these payments (processing error and job transition) may mitigate concerns about the borrower's overall payment behavior.",
+        "evidence_id": "E0021",
+        "feedback": "The report should reflect the context of the late payments to provide a more balanced view of the borrower's creditworthiness.",
+        "evidence_path": "sanitized_data.credit_history.credit_notes",
+        "evidence_value": "\"One 30-day late payment 10 months ago on credit card (payment processing error, resolved). Another 30-day late 18 months ago during job transition. No major derogatory items.\"",
+        "report_quote": "While the borrower has only one late payment in the last 12 months, the presence of multiple recent late payments raises concerns about the borrower's payment behavior."
+      },
+      {
+        "affected_agents": [
+          "asset"
+        ],
+        "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding, which is consistent with the finding that large or aggregate deposits require sourcing documentation.",
+        "conflicting_values": [
+          "Pending verification for the $9,500 deposit"
+        ],
+        "report_excerpt_id": "ASSET-0030",
+        "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to satisfy the policy requirements as per Section 3.3 Large Deposit Requirements.",
+        "evidence_id": "E0108",
+        "feedback": "The report should explicitly state that the pending verification for the November deposit indicates that additional documentation is needed to fully satisfy the asset verification requirements.",
+        "evidence_path": "final_findings.1.finding_code",
+        "evidence_value": "\"LARGE_DEPOSIT_DOCUMENTATION_REQUIRED\"",
+        "report_quote": "This deposit requires sourcing documentation to be provided to satisfy the policy requirements."
+      },
+      {
+        "affected_agents": [
+          "credit"
+        ],
+        "description": "The credit report indicates two late payments within the last 24 months, with one occurring 10 months ago and another 30-day late payment 18 months ago. However, the income report states that the borrower has only one late payment in the last 12 months, which is consistent with the credit report but raises concerns about the borrower's payment behavior.",
+        "conflicting_values": [
+          "One late payment in the last 12 months (INCOME-0008)",
+          "Two late payments in the last 24 months (CREDIT-0004)"
+        ],
+        "report_excerpt_id": "CREDIT-0004",
+        "required_change": "Clarify the context of the late payments in the income report to ensure consistency with the credit report.",
+        "evidence_id": "E0024",
+        "feedback": "The income report should explicitly state the context of the late payments to avoid confusion.",
+        "counterpart_excerpt_id": "INCOME-0008",
+        "shared_fact": "The borrower has a history of late payments.",
+        "evidence_path": "sanitized_data.credit_history.late_payments_12mo",
+        "evidence_value": "1",
+        "report_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+        "counterpart_quote": "The income profile for case MTG-2025-002 presents several key factors regarding income reliability and repayment capacity.",
+        "counterpart_agent": "income"
+      }
+    ],
+    "phase_reviews": [
+      {
+        "phase": "credit",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [
+          "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+          "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+          "The absence of collections is a positive aspect of the credit profile."
+        ],
+        "cross_agent_issues": [
+          {
+            "affected_agents": [
+              "credit"
+            ],
+            "description": "The report states that the borrower has a history of two late payments within the last 24 months, which is consistent with the evidence provided. However, the report also states that this raises concerns about the borrower's payment behavior, which may not be fully justified given the context of the late payments.",
+            "conflicting_values": [
+              "One 30-day late payment 10 months ago due to a payment processing error, resolved",
+              "Another 30-day late payment 18 months ago during job transition"
+            ],
+            "report_excerpt_id": "CREDIT-0005",
+            "required_change": "Revise the statement to clarify that while there are late payments, the context of these payments (processing error and job transition) may mitigate concerns about the borrower's overall payment behavior.",
+            "evidence_id": "E0021",
+            "feedback": "The report should reflect the context of the late payments to provide a more balanced view of the borrower's creditworthiness.",
+            "evidence_path": "sanitized_data.credit_history.credit_notes",
+            "evidence_value": "\"One 30-day late payment 10 months ago on credit card (payment processing error, resolved). Another 30-day late 18 months ago during job transition. No major derogatory items.\"",
+            "report_quote": "While the borrower has only one late payment in the last 12 months, the presence of multiple recent late payments raises concerns about the borrower's payment behavior."
+          }
+        ],
+        "review_summary": "The credit report provides a generally positive assessment of the borrower's credit profile, with a good credit score and no major derogatory items. However, the report should better contextualize the late payments to avoid overstating concerns about the borrower's payment behavior.",
+        "new_decision_evidence": [],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "governed_evidence_requests": [],
+        "assessment": "MATERIAL_ERROR"
+      },
+      {
+        "phase": "income",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The income report presents a stable income of $114,000 from the current employer, TechStart LLC, with a mixed employment history totaling 6.5 years. The DTI ratio of 39.89% and housing expense ratio of 27.37% are within acceptable limits. However, concerns regarding the variability of bonus income and employment gaps are noted, which may affect long-term income stability. Overall, while the borrower meets the DTI and housing expense ratio requirements, the employment history and bonus income variability present risks that need to be considered in the underwriting process.",
+        "new_decision_evidence": [],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "governed_evidence_requests": [],
+        "assessment": "CONSISTENT"
+      },
+      {
+        "phase": "asset",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [
+          "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+          "The closing costs are $8,000, which means the borrower will have $10,000 left after closing obligations.",
+          "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+        ],
+        "cross_agent_issues": [
+          {
+            "affected_agents": [
+              "asset"
+            ],
+            "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding, which is consistent with the finding that large or aggregate deposits require sourcing documentation.",
+            "conflicting_values": [
+              "Pending verification for the $9,500 deposit"
+            ],
+            "report_excerpt_id": "ASSET-0030",
+            "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to satisfy the policy requirements as per Section 3.3 Large Deposit Requirements.",
+            "evidence_id": "E0108",
+            "feedback": "The report should explicitly state that the pending verification for the November deposit indicates that additional documentation is needed to fully satisfy the asset verification requirements.",
+            "evidence_path": "final_findings.1.finding_code",
+            "evidence_value": "\"LARGE_DEPOSIT_DOCUMENTATION_REQUIRED\"",
+            "report_quote": "This deposit requires sourcing documentation to be provided to satisfy the policy requirements."
+          }
+        ],
+        "review_summary": "The asset report is generally accurate, but it requires clarification regarding the sourcing documentation for the pending deposit.",
+        "new_decision_evidence": [],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "governed_evidence_requests": [],
+        "assessment": "MATERIAL_ERROR"
+      },
+      {
+        "phase": "collateral",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The report accurately reflects the loan amount, appraised value, and LTV ratio, which are consistent with the provided evidence. The property condition and required repairs are also correctly noted, aligning with the policy requirements for collateral. No errors or ambiguities were found in the report that would necessitate corrections or additional evidence requests.",
+        "new_decision_evidence": [],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "governed_evidence_requests": [],
+        "assessment": "CONSISTENT"
+      },
+      {
+        "phase": "cross_agent",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [
+          {
+            "affected_agents": [
+              "credit"
+            ],
+            "description": "The credit report indicates two late payments within the last 24 months, with one occurring 10 months ago and another 30-day late payment 18 months ago. However, the income report states that the borrower has only one late payment in the last 12 months, which is consistent with the credit report but raises concerns about the borrower's payment behavior.",
+            "conflicting_values": [
+              "One late payment in the last 12 months (INCOME-0008)",
+              "Two late payments in the last 24 months (CREDIT-0004)"
+            ],
+            "report_excerpt_id": "CREDIT-0004",
+            "required_change": "Clarify the context of the late payments in the income report to ensure consistency with the credit report.",
+            "evidence_id": "E0024",
+            "feedback": "The income report should explicitly state the context of the late payments to avoid confusion.",
+            "counterpart_excerpt_id": "INCOME-0008",
+            "shared_fact": "The borrower has a history of late payments.",
+            "evidence_path": "sanitized_data.credit_history.late_payments_12mo",
+            "evidence_value": "1",
+            "report_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+            "counterpart_quote": "The income profile for case MTG-2025-002 presents several key factors regarding income reliability and repayment capacity.",
+            "counterpart_agent": "income"
+          }
+        ],
+        "review_summary": "The review identified a cross-agent issue regarding the borrower's late payment history, which requires clarification in the income report to ensure consistency with the credit report.",
+        "new_decision_evidence": [],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "governed_evidence_requests": [],
+        "assessment": "MATERIAL_ERROR"
+      }
+    ],
+    "correction_assessments": [],
+    "unresolved_review_items": [],
+    "validation_errors": [
+      "Correction 3: The cited reports do not establish a shared supported fact; unrelated topics cannot be cross-agent conflicts."
+    ],
+    "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+    "status": "FAILED"
+  },
+  "review_history": [
+    {
+      "ambiguity_reviews": [
+        {
+          "finding_id": "COLLATERAL-A001",
+          "source_agent": "collateral",
+          "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+          "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+          "affected_agents": [
+            "collateral"
+          ],
+          "review_origin": "deterministic_policy",
+          "feedback": "The policy evaluator requires documented repair classification and holdback eligibility before this material judgment can be resolved."
+        }
+      ],
+      "confirmed_observations": [
+        "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+        "The borrower will have $10,000 left after closing obligations, which demonstrates sufficient funds to cover closing costs and maintain a financial cushion.",
+        "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+      ],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding, which is consistent with the finding that large or aggregate deposits require sourcing documentation.",
+          "conflicting_values": [
+            "Pending verification for the $9,500 deposit"
+          ],
+          "report_excerpt_id": "ASSET-0029",
+          "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to satisfy the policy requirements as stated in the findings.",
+          "evidence_id": "E0104",
+          "feedback": "The report should explicitly state that the $9,500 deposit is unverified and requires sourcing documentation.",
+          "evidence_path": "final_findings.1.evidence",
+          "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+          "report_quote": "- The $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding."
+        },
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation, while the final findings indicate that this deposit is unverified.",
+          "conflicting_values": [
+            "Pending verification for the $9,500 deposit",
+            "Unverified deposit noted in final findings"
+          ],
+          "report_excerpt_id": "ASSET-0029",
+          "required_change": "Clarify the verification status of the $9,500 deposit on 2024-11-15 in the asset report.",
+          "evidence_id": "E0015",
+          "feedback": "The asset report should accurately reflect the verification status of the deposit.",
+          "counterpart_excerpt_id": "CREDIT-0004",
+          "shared_fact": "The $9,500 deposit on 2024-11-15 is pending verification.",
+          "evidence_path": "sanitized_data.assets.recent_deposits.1.verification_status",
+          "evidence_value": "\"PENDING\"",
+          "report_quote": "- The $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding.",
+          "counterpart_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+          "counterpart_agent": "credit"
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "credit",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The report accurately reflects the borrower's credit history, including the presence of late payments and the requirement for a letter of explanation. The credit score and absence of bankruptcies or foreclosures are positive indicators. However, the report should clarify the context of the late payments to align with the evidence provided.",
+          "new_decision_evidence": [
+            {
+              "evidence_id": "E0021",
+              "description": "Clarification on the context of the late payments, specifically the payment processing error and job transition.",
+              "why_before_decision": "This context is necessary to assess the borrower's creditworthiness and the impact of the late payments on the underwriting decision."
+            }
+          ],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [
+            "CREDIT-D001"
+          ],
+          "governed_evidence_requests": [],
+          "evidence_request_assessments": [
+            {
+              "request_index": 0,
+              "verdict": "EXISTING_CONDITION",
+              "condition_id": "CREDIT-D001",
+              "reason": "The request for clarification on late payments is already addressed by the existing condition requiring a letter of explanation for the recent late payment."
+            }
+          ],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "income",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The income profile indicates a stable income of $114,000 from TechStart LLC, with a DTI ratio of 39.89% and a housing expense ratio of 27.37%. However, there are concerns regarding the borrower's employment history and bonus income variability, which may affect long-term income stability. The employment gap of 3 months during the transition from retail to tech is documented. The bonus for 2024 is not guaranteed, and there is no bonus history for 2023. Overall, while the borrower meets the DTI and housing expense ratio requirements, the employment history and bonus income variability present risks that need to be considered in the underwriting process.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "asset",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+            "The borrower will have $10,000 left after closing obligations, which demonstrates sufficient funds to cover closing costs and maintain a financial cushion.",
+            "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+          ],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "asset"
+              ],
+              "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding, which is consistent with the finding that large or aggregate deposits require sourcing documentation.",
+              "conflicting_values": [
+                "Pending verification for the $9,500 deposit"
+              ],
+              "report_excerpt_id": "ASSET-0029",
+              "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to satisfy the policy requirements as stated in the findings.",
+              "evidence_id": "E0104",
+              "feedback": "The report should explicitly state that the $9,500 deposit is unverified and requires sourcing documentation.",
+              "evidence_path": "final_findings.1.evidence",
+              "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+              "report_quote": "- The $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding."
+            }
+          ],
+          "review_summary": "The asset report indicates adequate down payment funds, sufficient coverage for closing costs, and adequate reserves. However, there is an outstanding condition regarding the sourcing of one large deposit that needs to be addressed.",
+          "new_decision_evidence": [
+            {
+              "evidence_id": "E0015",
+              "description": "Provide sourcing documentation for the $9,500 deposit on 2024-11-15 to satisfy the policy requirements regarding large deposits.",
+              "why_before_decision": "This documentation is necessary to confirm the legitimacy of the deposit before making a lending decision."
+            }
+          ],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [
+            "ASSET-D001"
+          ],
+          "governed_evidence_requests": [
+            {
+              "evidence_id": "E0015",
+              "finding_id": "ASSET-D001",
+              "finding_type": "CONDITION",
+              "routing_origin": "deterministic_policy"
+            }
+          ],
+          "assessment": "MATERIAL_ERROR"
+        },
+        {
+          "phase": "collateral",
+          "ambiguity_reviews": [
+            {
+              "finding_id": "COLLATERAL-A001",
+              "source_agent": "collateral",
+              "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+              "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+              "affected_agents": [
+                "collateral"
+              ],
+              "review_origin": "deterministic_policy",
+              "feedback": "The policy evaluator requires documented repair classification and holdback eligibility before this material judgment can be resolved."
+            }
+          ],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The review identified an ambiguity regarding the required repairs for the property, which necessitates further evidence to determine compliance with safety and soundness standards. The absence of a condo project status also raises concerns about eligibility for financing, which is noted in the report excerpts.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [
+            {
+              "finding_id": "COLLATERAL-A001",
+              "source_agent": "collateral",
+              "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+              "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+              "feedback": "The report indicates that the property requires repairs that may affect safety and soundness, but it lacks a clear judgment on whether these repairs are acceptable under the policy. Additional evidence regarding the safety and structural impact of the repairs is needed to assess compliance with the property condition standards.",
+              "affected_agents": [
+                "collateral"
+              ]
+            }
+          ],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "MISSING_INFORMATION"
+        },
+        {
+          "phase": "cross_agent",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "asset"
+              ],
+              "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation, while the final findings indicate that this deposit is unverified.",
+              "conflicting_values": [
+                "Pending verification for the $9,500 deposit",
+                "Unverified deposit noted in final findings"
+              ],
+              "report_excerpt_id": "ASSET-0029",
+              "required_change": "Clarify the verification status of the $9,500 deposit on 2024-11-15 in the asset report.",
+              "evidence_id": "E0015",
+              "feedback": "The asset report should accurately reflect the verification status of the deposit.",
+              "counterpart_excerpt_id": "CREDIT-0004",
+              "shared_fact": "The $9,500 deposit on 2024-11-15 is pending verification.",
+              "evidence_path": "sanitized_data.assets.recent_deposits.1.verification_status",
+              "evidence_value": "\"PENDING\"",
+              "report_quote": "- The $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding.",
+              "counterpart_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+              "counterpart_agent": "credit"
+            }
+          ],
+          "review_summary": "The review identified a cross-agent issue regarding the verification status of a deposit. Further clarification is needed to ensure consistency across reports.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "MATERIAL_ERROR"
+        }
+      ],
+      "correction_assessments": [],
+      "unresolved_review_items": [],
+      "validation_errors": [
+        "Correction 2: The cited reports do not establish a shared supported fact; unrelated topics cannot be cross-agent conflicts."
+      ],
+      "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+      "status": "FAILED"
+    },
+    {
+      "ambiguity_reviews": [],
+      "confirmed_observations": [
+        "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+        "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+        "The absence of collections is a positive aspect of the credit profile.",
+        "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+        "The closing costs are $8,000, which means the borrower will have $10,000 left after closing obligations.",
+        "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+      ],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "credit"
+          ],
+          "description": "The report states that the borrower has a history of two late payments within the last 24 months, which is consistent with the evidence provided. However, the report also states that this raises concerns about the borrower's payment behavior, which may not be fully justified given the context of the late payments.",
+          "conflicting_values": [
+            "One 30-day late payment 10 months ago due to a payment processing error",
+            "Another 30-day late payment 18 months ago during job transition"
+          ],
+          "report_excerpt_id": "CREDIT-0005",
+          "required_change": "Clarify that the late payments were due to specific circumstances and do not necessarily indicate a pattern of poor payment behavior.",
+          "evidence_id": "E0021",
+          "feedback": "The context of the late payments should be emphasized to provide a clearer picture of the borrower's credit behavior.",
+          "evidence_path": "sanitized_data.credit_history.credit_notes",
+          "evidence_value": "\"One 30-day late payment 10 months ago on credit card (payment processing error, resolved). Another 30-day late 18 months ago during job transition. No major derogatory items.\"",
+          "report_quote": "While the borrower has only one late payment in the last 12 months, the presence of multiple recent late payments raises concerns about the borrower's payment behavior."
+        },
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, but it does not clarify that sourcing documentation is required for this deposit.",
+          "conflicting_values": [
+            "Pending verification",
+            "Sourcing documentation required"
+          ],
+          "report_excerpt_id": "ASSET-0030",
+          "required_change": "Clarify that the $9,500 deposit on 2024-11-15 requires sourcing documentation to satisfy the policy requirements.",
+          "evidence_id": "E0106",
+          "feedback": "The report should explicitly state that the pending verification for the November deposit indicates that additional documentation is needed.",
+          "evidence_path": "final_findings.1.description",
+          "evidence_value": "\"Large or aggregate deposits require sourcing documentation.\"",
+          "report_quote": "This deposit requires sourcing documentation to be provided to satisfy the policy requirements."
+        },
+        {
+          "affected_agents": [
+            "credit"
+          ],
+          "description": "The borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+          "conflicting_values": [
+            "One late payment in the last 12 months.",
+            "Two late payments in the last 24 months."
+          ],
+          "report_excerpt_id": "CREDIT-0004",
+          "required_change": "Clarify that having one late payment in the last 12 months and two in the last 24 months are compatible and do not contradict each other.",
+          "evidence_id": "E0024",
+          "feedback": "The report should clarify that the presence of one late payment in the last 12 months and two in the last 24 months are not contradictory but rather compatible.",
+          "counterpart_excerpt_id": "COLLATERAL-0036",
+          "shared_fact": "The borrower has a history of late payments.",
+          "evidence_path": "sanitized_data.credit_history.late_payments_12mo",
+          "evidence_value": "1",
+          "report_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+          "counterpart_quote": "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+          "counterpart_agent": "collateral"
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "credit",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+            "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+            "The absence of collections is a positive aspect of the credit profile."
+          ],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "credit"
+              ],
+              "description": "The report states that the borrower has a history of two late payments within the last 24 months, which is consistent with the evidence provided. However, the report also states that this raises concerns about the borrower's payment behavior, which may not be fully justified given the context of the late payments.",
+              "conflicting_values": [
+                "One 30-day late payment 10 months ago due to a payment processing error",
+                "Another 30-day late payment 18 months ago during job transition"
+              ],
+              "report_excerpt_id": "CREDIT-0005",
+              "required_change": "Clarify that the late payments were due to specific circumstances and do not necessarily indicate a pattern of poor payment behavior.",
+              "evidence_id": "E0021",
+              "feedback": "The context of the late payments should be emphasized to provide a clearer picture of the borrower's credit behavior.",
+              "evidence_path": "sanitized_data.credit_history.credit_notes",
+              "evidence_value": "\"One 30-day late payment 10 months ago on credit card (payment processing error, resolved). Another 30-day late 18 months ago during job transition. No major derogatory items.\"",
+              "report_quote": "While the borrower has only one late payment in the last 12 months, the presence of multiple recent late payments raises concerns about the borrower's payment behavior."
+            }
+          ],
+          "review_summary": "The credit report indicates a generally favorable credit profile with a good score and no major derogatory items. However, the recent late payments require further explanation to mitigate concerns about the borrower's payment behavior.",
+          "new_decision_evidence": [
+            {
+              "evidence_id": "E0095",
+              "description": "Provide the required letter of explanation for the recent late payment.",
+              "why_before_decision": "This letter is necessary to clarify the circumstances surrounding the late payments and to assess the borrower's creditworthiness accurately."
+            }
+          ],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [
+            "CREDIT-D001"
+          ],
+          "governed_evidence_requests": [
+            {
+              "evidence_id": "E0095",
+              "finding_id": "CREDIT-D001",
+              "finding_type": "CONDITION",
+              "routing_origin": "deterministic_policy"
+            }
+          ],
+          "assessment": "MATERIAL_ERROR"
+        },
+        {
+          "phase": "income",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The income profile indicates a stable income of $114,000 from TechStart LLC, with a mixed employment history and a DTI ratio of 39.89%. However, there are concerns regarding the bonus structure and employment gaps that may affect long-term income stability.",
+          "new_decision_evidence": [
+            {
+              "evidence_id": "E0040",
+              "description": "Clarification on the employment gap of 3 months between jobs during the transition from retail to tech, documented with an offer letter and start date confirmation.",
+              "why_before_decision": "To ensure that the employment gap is adequately explained and documented before making a lending decision."
+            }
+          ],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [
+            "Clarification on the employment gap of 3 months between jobs during the transition from retail to tech, documented with an offer letter and start date confirmation."
+          ],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "evidence_request_assessments": [
+            {
+              "request_index": 0,
+              "verdict": "PRE_DECISION",
+              "condition_id": "",
+              "reason": "Clarification on the employment gap is necessary to evaluate eligibility before making a lending decision."
+            }
+          ],
+          "assessment": "MISSING_INFORMATION"
+        },
+        {
+          "phase": "asset",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+            "The closing costs are $8,000, which means the borrower will have $10,000 left after closing obligations.",
+            "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+          ],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "asset"
+              ],
+              "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, but it does not clarify that sourcing documentation is required for this deposit.",
+              "conflicting_values": [
+                "Pending verification",
+                "Sourcing documentation required"
+              ],
+              "report_excerpt_id": "ASSET-0030",
+              "required_change": "Clarify that the $9,500 deposit on 2024-11-15 requires sourcing documentation to satisfy the policy requirements.",
+              "evidence_id": "E0106",
+              "feedback": "The report should explicitly state that the pending verification for the November deposit indicates that additional documentation is needed.",
+              "evidence_path": "final_findings.1.description",
+              "evidence_value": "\"Large or aggregate deposits require sourcing documentation.\"",
+              "report_quote": "This deposit requires sourcing documentation to be provided to satisfy the policy requirements."
+            }
+          ],
+          "review_summary": "The asset report indicates adequate down payment funds, sufficient coverage for closing costs, and adequate reserves. However, there is an outstanding condition regarding the sourcing of one large deposit that needs to be addressed.",
+          "new_decision_evidence": [
+            {
+              "evidence_id": "E0015",
+              "description": "Provide sourcing documentation for the $9,500 deposit on 2024-11-15 to satisfy the policy requirements regarding large deposits.",
+              "why_before_decision": "This documentation is necessary to confirm the legitimacy of the deposit before making a lending decision."
+            }
+          ],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [
+            "ASSET-D001"
+          ],
+          "governed_evidence_requests": [
+            {
+              "evidence_id": "E0015",
+              "finding_id": "ASSET-D001",
+              "finding_type": "CONDITION",
+              "routing_origin": "deterministic_policy"
+            }
+          ],
+          "assessment": "MATERIAL_ERROR"
+        },
+        {
+          "phase": "collateral",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The collateral report accurately reflects the appraised value, loan amount, and necessary repairs for the property. The LTV ratio is within acceptable limits for a conventional loan, and the project status is approved. Minor repairs are required, and the holdback status is approved, allowing for flexibility in repair completion. All findings align with the evidence provided.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "cross_agent",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "credit"
+              ],
+              "description": "The borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+              "conflicting_values": [
+                "One late payment in the last 12 months.",
+                "Two late payments in the last 24 months."
+              ],
+              "report_excerpt_id": "CREDIT-0004",
+              "required_change": "Clarify that having one late payment in the last 12 months and two in the last 24 months are compatible and do not contradict each other.",
+              "evidence_id": "E0024",
+              "feedback": "The report should clarify that the presence of one late payment in the last 12 months and two in the last 24 months are not contradictory but rather compatible.",
+              "counterpart_excerpt_id": "COLLATERAL-0036",
+              "shared_fact": "The borrower has a history of late payments.",
+              "evidence_path": "sanitized_data.credit_history.late_payments_12mo",
+              "evidence_value": "1",
+              "report_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+              "counterpart_quote": "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+              "counterpart_agent": "collateral"
+            }
+          ],
+          "review_summary": "The review identified a need for clarification regarding the borrower's late payment history, ensuring that the compatibility of late payments across different time frames is accurately represented.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "MATERIAL_ERROR"
+        }
+      ],
+      "correction_assessments": [],
+      "unresolved_review_items": [
+        {
+          "source": "income",
+          "description": "Clarification on the employment gap of 3 months between jobs during the transition from retail to tech, documented with an offer letter and start date confirmation."
+        }
+      ],
+      "validation_errors": [
+        "Correction 3: The cited reports do not establish a shared supported fact; unrelated topics cannot be cross-agent conflicts."
+      ],
+      "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+      "status": "FAILED"
+    },
+    {
+      "ambiguity_reviews": [],
+      "confirmed_observations": [
+        "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+        "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+        "The absence of collections is a positive aspect of the credit profile.",
+        "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+        "The closing costs are $8,000, which means the borrower will have $10,000 left after closing obligations.",
+        "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+      ],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "credit"
+          ],
+          "description": "The report states that the borrower has a history of two late payments within the last 24 months, which is consistent with the evidence provided. However, the report also states that this raises concerns about the borrower's payment behavior, which may not be fully justified given the context of the late payments.",
+          "conflicting_values": [
+            "One 30-day late payment 10 months ago due to a payment processing error, resolved",
+            "Another 30-day late payment 18 months ago during job transition"
+          ],
+          "report_excerpt_id": "CREDIT-0005",
+          "required_change": "Revise the statement to clarify that while there are late payments, the context of these payments (processing error and job transition) may mitigate concerns about the borrower's overall payment behavior.",
+          "evidence_id": "E0021",
+          "feedback": "The report should reflect the context of the late payments to provide a more balanced view of the borrower's creditworthiness.",
+          "evidence_path": "sanitized_data.credit_history.credit_notes",
+          "evidence_value": "\"One 30-day late payment 10 months ago on credit card (payment processing error, resolved). Another 30-day late 18 months ago during job transition. No major derogatory items.\"",
+          "report_quote": "While the borrower has only one late payment in the last 12 months, the presence of multiple recent late payments raises concerns about the borrower's payment behavior."
+        },
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding, which is consistent with the finding that large or aggregate deposits require sourcing documentation.",
+          "conflicting_values": [
+            "Pending verification for the $9,500 deposit"
+          ],
+          "report_excerpt_id": "ASSET-0030",
+          "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to satisfy the policy requirements as per Section 3.3 Large Deposit Requirements.",
+          "evidence_id": "E0108",
+          "feedback": "The report should explicitly state that the pending verification for the November deposit indicates that additional documentation is needed to fully satisfy the asset verification requirements.",
+          "evidence_path": "final_findings.1.finding_code",
+          "evidence_value": "\"LARGE_DEPOSIT_DOCUMENTATION_REQUIRED\"",
+          "report_quote": "This deposit requires sourcing documentation to be provided to satisfy the policy requirements."
+        },
+        {
+          "affected_agents": [
+            "credit"
+          ],
+          "description": "The credit report indicates two late payments within the last 24 months, with one occurring 10 months ago and another 30-day late payment 18 months ago. However, the income report states that the borrower has only one late payment in the last 12 months, which is consistent with the credit report but raises concerns about the borrower's payment behavior.",
+          "conflicting_values": [
+            "One late payment in the last 12 months (INCOME-0008)",
+            "Two late payments in the last 24 months (CREDIT-0004)"
+          ],
+          "report_excerpt_id": "CREDIT-0004",
+          "required_change": "Clarify the context of the late payments in the income report to ensure consistency with the credit report.",
+          "evidence_id": "E0024",
+          "feedback": "The income report should explicitly state the context of the late payments to avoid confusion.",
+          "counterpart_excerpt_id": "INCOME-0008",
+          "shared_fact": "The borrower has a history of late payments.",
+          "evidence_path": "sanitized_data.credit_history.late_payments_12mo",
+          "evidence_value": "1",
+          "report_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+          "counterpart_quote": "The income profile for case MTG-2025-002 presents several key factors regarding income reliability and repayment capacity.",
+          "counterpart_agent": "income"
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "credit",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+            "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+            "The absence of collections is a positive aspect of the credit profile."
+          ],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "credit"
+              ],
+              "description": "The report states that the borrower has a history of two late payments within the last 24 months, which is consistent with the evidence provided. However, the report also states that this raises concerns about the borrower's payment behavior, which may not be fully justified given the context of the late payments.",
+              "conflicting_values": [
+                "One 30-day late payment 10 months ago due to a payment processing error, resolved",
+                "Another 30-day late payment 18 months ago during job transition"
+              ],
+              "report_excerpt_id": "CREDIT-0005",
+              "required_change": "Revise the statement to clarify that while there are late payments, the context of these payments (processing error and job transition) may mitigate concerns about the borrower's overall payment behavior.",
+              "evidence_id": "E0021",
+              "feedback": "The report should reflect the context of the late payments to provide a more balanced view of the borrower's creditworthiness.",
+              "evidence_path": "sanitized_data.credit_history.credit_notes",
+              "evidence_value": "\"One 30-day late payment 10 months ago on credit card (payment processing error, resolved). Another 30-day late 18 months ago during job transition. No major derogatory items.\"",
+              "report_quote": "While the borrower has only one late payment in the last 12 months, the presence of multiple recent late payments raises concerns about the borrower's payment behavior."
+            }
+          ],
+          "review_summary": "The credit report provides a generally positive assessment of the borrower's credit profile, with a good credit score and no major derogatory items. However, the report should better contextualize the late payments to avoid overstating concerns about the borrower's payment behavior.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "MATERIAL_ERROR"
+        },
+        {
+          "phase": "income",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The income report presents a stable income of $114,000 from the current employer, TechStart LLC, with a mixed employment history totaling 6.5 years. The DTI ratio of 39.89% and housing expense ratio of 27.37% are within acceptable limits. However, concerns regarding the variability of bonus income and employment gaps are noted, which may affect long-term income stability. Overall, while the borrower meets the DTI and housing expense ratio requirements, the employment history and bonus income variability present risks that need to be considered in the underwriting process.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "asset",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+            "The closing costs are $8,000, which means the borrower will have $10,000 left after closing obligations.",
+            "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+          ],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "asset"
+              ],
+              "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and the sourcing documentation is outstanding, which is consistent with the finding that large or aggregate deposits require sourcing documentation.",
+              "conflicting_values": [
+                "Pending verification for the $9,500 deposit"
+              ],
+              "report_excerpt_id": "ASSET-0030",
+              "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to satisfy the policy requirements as per Section 3.3 Large Deposit Requirements.",
+              "evidence_id": "E0108",
+              "feedback": "The report should explicitly state that the pending verification for the November deposit indicates that additional documentation is needed to fully satisfy the asset verification requirements.",
+              "evidence_path": "final_findings.1.finding_code",
+              "evidence_value": "\"LARGE_DEPOSIT_DOCUMENTATION_REQUIRED\"",
+              "report_quote": "This deposit requires sourcing documentation to be provided to satisfy the policy requirements."
+            }
+          ],
+          "review_summary": "The asset report is generally accurate, but it requires clarification regarding the sourcing documentation for the pending deposit.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "MATERIAL_ERROR"
+        },
+        {
+          "phase": "collateral",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The report accurately reflects the loan amount, appraised value, and LTV ratio, which are consistent with the provided evidence. The property condition and required repairs are also correctly noted, aligning with the policy requirements for collateral. No errors or ambiguities were found in the report that would necessitate corrections or additional evidence requests.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "cross_agent",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "credit"
+              ],
+              "description": "The credit report indicates two late payments within the last 24 months, with one occurring 10 months ago and another 30-day late payment 18 months ago. However, the income report states that the borrower has only one late payment in the last 12 months, which is consistent with the credit report but raises concerns about the borrower's payment behavior.",
+              "conflicting_values": [
+                "One late payment in the last 12 months (INCOME-0008)",
+                "Two late payments in the last 24 months (CREDIT-0004)"
+              ],
+              "report_excerpt_id": "CREDIT-0004",
+              "required_change": "Clarify the context of the late payments in the income report to ensure consistency with the credit report.",
+              "evidence_id": "E0024",
+              "feedback": "The income report should explicitly state the context of the late payments to avoid confusion.",
+              "counterpart_excerpt_id": "INCOME-0008",
+              "shared_fact": "The borrower has a history of late payments.",
+              "evidence_path": "sanitized_data.credit_history.late_payments_12mo",
+              "evidence_value": "1",
+              "report_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a payment processing error and another 30-day late payment 18 months ago during a job transition.",
+              "counterpart_quote": "The income profile for case MTG-2025-002 presents several key factors regarding income reliability and repayment capacity.",
+              "counterpart_agent": "income"
+            }
+          ],
+          "review_summary": "The review identified a cross-agent issue regarding the borrower's late payment history, which requires clarification in the income report to ensure consistency with the credit report.",
+          "new_decision_evidence": [],
+          "advisory_ambiguity_reviews": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "governed_evidence_requests": [],
+          "assessment": "MATERIAL_ERROR"
+        }
+      ],
+      "correction_assessments": [],
+      "unresolved_review_items": [],
+      "validation_errors": [
+        "Correction 3: The cited reports do not establish a shared supported fact; unrelated topics cannot be cross-agent conflicts."
+      ],
+      "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+      "status": "FAILED"
+    }
+  ]
+}

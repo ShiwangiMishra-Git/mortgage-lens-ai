@@ -1,0 +1,361 @@
+{
+  "case_id": "MTG-2025-002",
+  "workflow_run_id": "b92df249-237e-4a5d-ac1b-a1301cdb156a",
+  "sanitized_data": {
+    "case_id": "MTG-2025-002",
+    "name": "[NAME]",
+    "ssn": "[SSN]",
+    "email": "[EMAIL]",
+    "phone": "[PHONE]",
+    "address": "[ADDRESS]",
+    "credit_score": 680,
+    "credit_history": {
+      "bankruptcies": 0,
+      "foreclosures": 0,
+      "late_payments_12mo": 1,
+      "late_payments_24mo": 2,
+      "collections": [],
+      "inquiries_6mo": 5,
+      "oldest_tradeline_years": 8,
+      "total_tradelines": 9,
+      "credit_notes": "One 30-day late payment 10 months ago on credit card (payment processing error, resolved). Another 30-day late 18 months ago during job transition. No major derogatory items."
+    },
+    "employment": {
+      "employer": "TechStart LLC",
+      "position": "Product Manager",
+      "years": 1.5,
+      "monthly_income": 9500,
+      "type": "W2",
+      "employment_gap": "Yes",
+      "gap_explanation": "3-month gap between jobs during industry transition from retail to tech. Documented with offer letter and start date confirmation.",
+      "employment_history": [
+        {
+          "employer": "TechStart LLC",
+          "position": "Product Manager",
+          "years": 1.5,
+          "income": 114000
+        },
+        {
+          "employer": "RetailCo",
+          "position": "Store Manager",
+          "years": 5.0,
+          "income": 75000
+        }
+      ],
+      "income_details": {
+        "base_salary": 114000,
+        "bonus_2023": 0,
+        "bonus_2024": 8000,
+        "bonus_stable": false,
+        "employer_confirmation": "First year bonus only, not guaranteed ongoing"
+      }
+    },
+    "debts": {
+      "car_loan": 650,
+      "student_loan": 450,
+      "credit_cards": 90,
+      "total_monthly_debt": 1190
+    },
+    "assets": {
+      "checking": 38000,
+      "savings": 30000,
+      "liquid_assets_total": 68000,
+      "401k": 45000,
+      "recent_deposits": [
+        {
+          "date": "2024-12-20",
+          "amount": 8000,
+          "description": "Year-end bonus",
+          "verification_status": "VERIFIED",
+          "document_reference": "DOC-BONUS-MTG-2025-002-001"
+        },
+        {
+          "date": "2024-11-15",
+          "amount": 9500,
+          "description": "Regular salary",
+          "verification_status": "PENDING",
+          "document_reference": ""
+        }
+      ],
+      "deposit_explanations": "December bonus documented with pay stub.",
+      "reported_reserves_months": 3
+    },
+    "loan": {
+      "program": "CONVENTIONAL",
+      "amount": 350000,
+      "down_payment": 50000,
+      "closing_costs": 8000,
+      "estimated_payment": 2600,
+      "property_type": "Condo",
+      "use": "Primary Residence",
+      "monthly_piti": 2600
+    },
+    "property": {
+      "purchase_price": 400000,
+      "appraised_value": 398000,
+      "condition": "C3 - Average",
+      "type": "Condominium",
+      "required_repairs": 3500,
+      "repair_details": "Minor roof repairs needed, electrical panel update required",
+      "condo_project_status": "APPROVED",
+      "repair_classification": "MINOR",
+      "repair_holdback_status": "APPROVED"
+    },
+    "dti_ratio": 0.3989,
+    "expected_decision": "CONDITIONAL_APPROVAL"
+  },
+  "final_findings": [
+    {
+      "finding_id": "CREDIT-D001",
+      "source_agent": "credit",
+      "finding_type": "CONDITION",
+      "description": "Provide the required letter of explanation for the recent late payment.",
+      "evidence": "late_payments_12mo=1",
+      "policy_reference": "Section 1.4 Late Payment History",
+      "finding_code": "RECENT_LATE_EXPLANATION_REQUIRED",
+      "risk_code": null,
+      "risk_category": null,
+      "severity": null,
+      "required_information": []
+    },
+    {
+      "finding_id": "ASSET-D001",
+      "source_agent": "asset",
+      "finding_type": "CONDITION",
+      "description": "Large or aggregate deposits require sourcing documentation.",
+      "evidence": "unverified_deposits=[{\"date\": \"2024-11-15\", \"amount\": 9500}]",
+      "policy_reference": "Section 3.3 Large Deposit Requirements",
+      "finding_code": "LARGE_DEPOSIT_DOCUMENTATION_REQUIRED",
+      "risk_code": null,
+      "risk_category": null,
+      "severity": null,
+      "required_information": []
+    },
+    {
+      "finding_id": "COLLATERAL-A001",
+      "source_agent": "collateral",
+      "finding_type": "CONDITION",
+      "description": "Complete the documented minor property repairs before closing or establish a lender-approved repair holdback, followed by completion verification.",
+      "evidence": "required_repairs=3500; repair_classification=MINOR; holdback_limit=5000; repair_holdback_status=APPROVED; assessment_references=['SYNTHETIC-REPAIR-ASSESSMENT-LIVE-001', 'SYNTHETIC-CONDO-APPROVAL-LIVE-001']",
+      "policy_reference": "Section 4.2 Property Condition Standards",
+      "finding_code": "PROPERTY_REPAIR_COMPLETION_REQUIRED",
+      "risk_code": null,
+      "risk_category": null,
+      "severity": null,
+      "required_information": []
+    }
+  ],
+  "ambiguous_findings": [],
+  "credit_analysis": "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment. This score is above the minimum requirement for conventional loans (620) but does not meet the minimum for Jumbo loans (700). The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness. However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition. While the borrower has only one late payment in the last 12 months, the presence of multiple recent late payments raises concerns about their payment behavior. The absence of collections is favorable, but the late payment history may require a letter of explanation to mitigate risk. Overall, the borrower's profile indicates a medium risk due to the recent late payments, despite the good credit score and lack of major derogatory items.",
+  "income_analysis": "The income profile for case MTG-2025-002 presents several key factors regarding income reliability and repayment capacity. The borrower has a mixed employment history, with a total of 6.5 years of experience, but only 1.5 years in the current position at TechStart LLC. The income from the current employer is stable at $114,000, but there is a notable concern regarding the bonus structure, as the bonus for 2024 is not guaranteed and the borrower has no bonus history for 2023. Additionally, there are employment gaps that need to be addressed. The DTI ratio of 39.89% is within acceptable limits, as is the housing expense ratio at 27.37%. However, the employment history and bonus income variability raise concerns about the borrower's long-term income stability and reliability. Overall, while the borrower meets the DTI and housing expense ratio requirements, the employment history and bonus income variability present risks that need to be considered in the underwriting process.",
+  "asset_analysis": "The analysis of the borrower's assets for case MTG-2025-002 indicates the following:\n\n1. **Down Payment Adequacy**: The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000. This indicates that the borrower has adequate funds available for the down payment.\n\n2. **Closing Costs**: After accounting for the down payment, the borrower will have $18,000 remaining ($68,000 - $50,000) to cover the closing costs of $8,000. This leaves the borrower with $10,000 after closing costs, demonstrating that there are sufficient funds remaining after fulfilling closing obligations.\n\n3. **Reserve Adequacy**: The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program. This indicates that the borrower has adequate reserves to cover potential financial setbacks.\n\n4. **Large Deposits**: There are two recent deposits that exceed the threshold of $1,000. The $8,000 deposit on 2024-12-20 is verified and has supporting documentation (DOC-BONUS-MTG-2025-002-001), satisfying the sourcing requirement. However, the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding. This deposit requires sourcing to be fully compliant.\n\n5. **Asset Documentation**: The assets are adequately documented, with the December bonus documented with a pay stub. However, the pending verification of the November salary deposit indicates that additional documentation is needed to fully satisfy the asset verification requirements for that deposit.\n\nOverall, the borrower demonstrates adequate financial stability with sufficient down payment, closing costs, and reserves, but there is an outstanding condition regarding the sourcing of one large deposit.",
+  "collateral_analysis": "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%. This LTV is within acceptable limits for a conventional loan, which typically allows for a maximum of 95% LTV for primary residences. The property is classified as C3, indicating an average condition, and requires $3,500 in repairs, specifically minor roof repairs and an electrical panel update. The condominium project is approved, which mitigates some concerns regarding marketability and compliance with necessary guidelines for condominiums. Given these factors, the property presents a medium collateral risk due to the required repairs, but the approved project status and minor repair classification help to alleviate some of the potential risks associated with the property. Recommendations include ensuring that the required repairs are completed prior to closing, although the approved holdback status allows for these repairs to be addressed post-closing if necessary.",
+  "critic_result": {
+    "ambiguity_reviews": [],
+    "confirmed_observations": [
+      "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+      "The borrower will have $10,000 remaining after closing costs, demonstrating that there are sufficient funds remaining after fulfilling closing obligations.",
+      "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+    ],
+    "cross_agent_issues": [
+      {
+        "affected_agents": [
+          "asset"
+        ],
+        "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding, which is consistent with the finding that large or aggregate deposits require sourcing documentation.",
+        "conflicting_values": [
+          "Pending verification of the $9,500 deposit"
+        ],
+        "report_excerpt_id": "ASSET-0028",
+        "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to be compliant with asset verification requirements.",
+        "evidence_id": "E0107",
+        "feedback": "The report should explicitly state that the pending verification of the $9,500 deposit indicates that additional documentation is needed to fully satisfy the asset verification requirements.",
+        "evidence_path": "final_findings.1.evidence",
+        "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+        "report_quote": "However, the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding."
+      },
+      {
+        "affected_agents": [
+          "asset"
+        ],
+        "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding, which conflicts with the requirement for sourcing documentation for large deposits.",
+        "conflicting_values": [
+          "Pending verification for the $9,500 deposit.",
+          "Sourcing documentation is required for large deposits."
+        ],
+        "report_excerpt_id": "ASSET-0028",
+        "required_change": "Clarify the status of the $9,500 deposit and ensure that sourcing documentation is provided to meet compliance.",
+        "evidence_id": "E0106",
+        "feedback": "The outstanding sourcing documentation for the $9,500 deposit needs to be addressed to comply with the large deposit requirements.",
+        "counterpart_excerpt_id": "CREDIT-0004",
+        "shared_fact": "The borrower has two recent deposits exceeding $1,000, one of which is pending verification.",
+        "evidence_path": "final_findings.1.description",
+        "evidence_value": "\"Large or aggregate deposits require sourcing documentation.\"",
+        "report_quote": "However, the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding.",
+        "counterpart_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+        "counterpart_agent": "credit"
+      }
+    ],
+    "phase_reviews": [
+      {
+        "phase": "credit",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The report accurately reflects the borrower's credit history, including the credit score, late payments, and absence of bankruptcies or foreclosures. The requirement for a letter of explanation for the recent late payment is noted as a closing condition.",
+        "new_decision_evidence": [],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "governed_evidence_requests": [],
+        "assessment": "CONSISTENT"
+      },
+      {
+        "phase": "income",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The income profile indicates a stable income of $114,000 from TechStart LLC, with a mixed employment history totaling 6.5 years. The DTI ratio is acceptable at 39.89%, and the housing expense ratio is also within limits at 27.37%. However, there are concerns regarding the bonus structure, as the 2024 bonus is not guaranteed and there is no bonus history for 2023. Additionally, the employment gap of 3 months during the transition from retail to tech is documented but raises questions about long-term income stability. Overall, while the borrower meets the DTI and housing expense ratio requirements, the employment history and bonus income variability present risks that need to be considered in the underwriting process.",
+        "new_decision_evidence": [],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "governed_evidence_requests": [],
+        "assessment": "CONSISTENT"
+      },
+      {
+        "phase": "asset",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [
+          "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+          "The borrower will have $10,000 remaining after closing costs, demonstrating that there are sufficient funds remaining after fulfilling closing obligations.",
+          "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+        ],
+        "cross_agent_issues": [
+          {
+            "affected_agents": [
+              "asset"
+            ],
+            "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding, which is consistent with the finding that large or aggregate deposits require sourcing documentation.",
+            "conflicting_values": [
+              "Pending verification of the $9,500 deposit"
+            ],
+            "report_excerpt_id": "ASSET-0028",
+            "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to be compliant with asset verification requirements.",
+            "evidence_id": "E0107",
+            "feedback": "The report should explicitly state that the pending verification of the $9,500 deposit indicates that additional documentation is needed to fully satisfy the asset verification requirements.",
+            "evidence_path": "final_findings.1.evidence",
+            "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+            "report_quote": "However, the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding."
+          }
+        ],
+        "review_summary": "The asset review indicates that the borrower has sufficient liquid assets for the down payment and closing costs, as well as adequate reserves. However, there is an outstanding condition regarding the sourcing of one large deposit that requires attention before a recommendation can be made.",
+        "new_decision_evidence": [
+          {
+            "evidence_id": "E0015",
+            "description": "Provide sourcing documentation for the $9,500 deposit on 2024-11-15 to satisfy asset verification requirements.",
+            "why_before_decision": "This documentation is necessary to ensure compliance with large deposit requirements before making a lending decision."
+          }
+        ],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [
+          "ASSET-D001"
+        ],
+        "governed_evidence_requests": [
+          {
+            "evidence_id": "E0015",
+            "finding_id": "ASSET-D001",
+            "finding_type": "CONDITION",
+            "routing_origin": "deterministic_policy"
+          }
+        ],
+        "assessment": "MATERIAL_ERROR"
+      },
+      {
+        "phase": "collateral",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The collateral report accurately reflects the appraised value, loan amount, and required repairs for the property. The LTV ratio is within acceptable limits for a conventional loan, and the condominium project status is approved. The report correctly identifies the need for minor repairs and the approved holdback status, which allows for flexibility in addressing these repairs. No errors or inconsistencies were found in the report.",
+        "new_decision_evidence": [],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "governed_evidence_requests": [],
+        "assessment": "CONSISTENT"
+      },
+      {
+        "phase": "cross_agent",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [
+          {
+            "affected_agents": [
+              "asset"
+            ],
+            "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding, which conflicts with the requirement for sourcing documentation for large deposits.",
+            "conflicting_values": [
+              "Pending verification for the $9,500 deposit.",
+              "Sourcing documentation is required for large deposits."
+            ],
+            "report_excerpt_id": "ASSET-0028",
+            "required_change": "Clarify the status of the $9,500 deposit and ensure that sourcing documentation is provided to meet compliance.",
+            "evidence_id": "E0106",
+            "feedback": "The outstanding sourcing documentation for the $9,500 deposit needs to be addressed to comply with the large deposit requirements.",
+            "counterpart_excerpt_id": "CREDIT-0004",
+            "shared_fact": "The borrower has two recent deposits exceeding $1,000, one of which is pending verification.",
+            "evidence_path": "final_findings.1.description",
+            "evidence_value": "\"Large or aggregate deposits require sourcing documentation.\"",
+            "report_quote": "However, the $9,500 deposit on 2024-11-15 is pending verification, and sourcing documentation is outstanding.",
+            "counterpart_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+            "counterpart_agent": "credit"
+          }
+        ],
+        "review_summary": "The review identified a cross-agent issue regarding the sourcing documentation for a large deposit. The report needs clarification on the status of the $9,500 deposit to ensure compliance with asset verification requirements.",
+        "new_decision_evidence": [],
+        "advisory_ambiguity_reviews": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "governed_evidence_requests": [],
+        "assessment": "MATERIAL_ERROR"
+      }
+    ],
+    "correction_assessments": [
+      {
+        "correction_index": 0,
+        "verdict": "VALID_CORRECTION",
+        "reason": "The report states that the $9,500 deposit is pending verification and requires sourcing documentation, which is consistent with the policy that large deposits need documentation. The proposed correction clarifies this requirement, which is not explicitly stated in the current report.",
+        "phase": "asset",
+        "reused": true
+      },
+      {
+        "correction_index": 1,
+        "verdict": "INVALID_REFERENCE_OR_RELEVANCE",
+        "reason": "Correction 2: The cited reports do not establish a shared supported fact; unrelated topics cannot be cross-agent conflicts.",
+        "phase": "cross_agent"
+      }
+    ],
+    "unresolved_review_items": [],
+    "validation_errors": [
+      "cross_agent: Correction 2: The cited reports do not establish a shared supported fact; unrelated topics cannot be cross-agent conflicts."
+    ],
+    "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+    "phase_validation_errors": {
+      "credit": [],
+      "income": [],
+      "asset": [],
+      "collateral": [],
+      "cross_agent": [
+        "Correction 2: The cited reports do not establish a shared supported fact; unrelated topics cannot be cross-agent conflicts."
+      ]
+    },
+    "reused_phases": [
+      "credit",
+      "income",
+      "asset",
+      "collateral"
+    ],
+    "status": "FAILED"
+  }
+}

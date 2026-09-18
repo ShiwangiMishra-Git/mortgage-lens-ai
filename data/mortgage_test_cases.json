@@ -1,0 +1,578 @@
+{
+  "test_cases": [
+    {
+      "case_id": "MTG-2025-001",
+      "name": "Sarah Johnson",
+      "ssn": "123-45-6789",
+      "email": "sarah.johnson@email.com",
+      "phone": "555-234-5678",
+      "address": "1234 Oak Street, San Francisco, CA 94102",
+      "credit_score": 760,
+      "credit_history": {
+        "bankruptcies": 0,
+        "foreclosures": 0,
+        "late_payments_12mo": 0,
+        "late_payments_24mo": 0,
+        "collections": [],
+        "inquiries_6mo": 2,
+        "oldest_tradeline_years": 15,
+        "total_tradelines": 12,
+        "credit_notes": "Excellent payment history. Multiple credit cards with perfect payment record. Auto loan paid as agreed. No derogatory items."
+      },
+      "employment": {
+        "employer": "Tech Solutions Inc",
+        "position": "Senior Software Engineer",
+        "years": 6.5,
+        "monthly_income": 12500,
+        "type": "W2",
+        "employment_gap": "None",
+        "gap_explanation": "N/A",
+        "employment_history": [
+          {
+            "employer": "Tech Solutions Inc",
+            "position": "Senior Software Engineer",
+            "years": 6.5,
+            "income": 150000
+          },
+          {
+            "employer": "Digital Systems Corp",
+            "position": "Software Engineer",
+            "years": 4.0,
+            "income": 95000
+          }
+        ],
+        "income_details": {
+          "base_salary": 150000,
+          "bonus_2023": 18000,
+          "bonus_2024": 22000,
+          "bonus_stable": true,
+          "employer_confirmation": "Bonus likely to continue per employer letter dated 2025-01-15"
+        }
+      },
+      "debts": {
+        "car_loan": 1200,
+        "student_loan": 800,
+        "credit_cards": 100,
+        "total_monthly_debt": 2100
+      },
+      "assets": {
+        "checking": 85000,
+        "savings": 100000,
+        "liquid_assets_total": 185000,
+        "401k": 250000,
+        "recent_deposits": [
+          {
+            "date": "2024-12-15",
+            "amount": 22000,
+            "description": "Annual bonus",
+            "verification_status": "VERIFIED",
+            "document_reference": "DOC-BONUS-MTG-2025-001-001"
+          },
+          {
+            "date": "2024-11-30",
+            "amount": 12500,
+            "description": "Regular salary",
+            "verification_status": "VERIFIED",
+            "document_reference": "DOC-SALARY-MTG-2025-001-002"
+          },
+          {
+            "date": "2024-10-30",
+            "amount": 12500,
+            "description": "Regular salary",
+            "verification_status": "VERIFIED",
+            "document_reference": "DOC-SALARY-MTG-2025-001-003"
+          }
+        ],
+        "deposit_explanations": "December bonus of $22,000 documented with pay stub and employer letter. All other deposits are regular biweekly salary.",
+        "reported_reserves_months": 18
+      },
+      "loan": {
+        "program": "CONVENTIONAL",
+        "amount": 400000,
+        "down_payment": 100000,
+        "closing_costs": 12000,
+        "estimated_payment": 3200,
+        "property_type": "Single Family",
+        "use": "Primary Residence",
+        "monthly_piti": 3200
+      },
+      "property": {
+        "purchase_price": 500000,
+        "appraised_value": 515000,
+        "condition": "C3 - Average",
+        "type": "Single Family Home",
+        "required_repairs": 0,
+        "repair_details": "No repairs required"
+      },
+      "dti_ratio": 0.424,
+      "expected_decision": "APPROVED"
+    },
+    {
+      "case_id": "MTG-2025-002",
+      "name": "Michael Chen",
+      "ssn": "987-65-4321",
+      "email": "m.chen@techcorp.com",
+      "phone": "(415) 555-9876",
+      "address": "567 Maple Avenue, Oakland, CA 94601",
+      "credit_score": 680,
+      "credit_history": {
+        "bankruptcies": 0,
+        "foreclosures": 0,
+        "late_payments_12mo": 1,
+        "late_payments_24mo": 2,
+        "collections": [],
+        "inquiries_6mo": 5,
+        "oldest_tradeline_years": 8,
+        "total_tradelines": 9,
+        "credit_notes": "One 30-day late payment 10 months ago on credit card (payment processing error, resolved). Another 30-day late 18 months ago during job transition. No major derogatory items."
+      },
+      "employment": {
+        "employer": "TechStart LLC",
+        "position": "Product Manager",
+        "years": 1.5,
+        "monthly_income": 9500,
+        "type": "W2",
+        "employment_gap": "Yes",
+        "gap_explanation": "3-month gap between jobs during industry transition from retail to tech. Documented with offer letter and start date confirmation.",
+        "employment_history": [
+          {
+            "employer": "TechStart LLC",
+            "position": "Product Manager",
+            "years": 1.5,
+            "income": 114000
+          },
+          {
+            "employer": "RetailCo",
+            "position": "Store Manager",
+            "years": 5.0,
+            "income": 75000
+          }
+        ],
+        "income_details": {
+          "base_salary": 114000,
+          "bonus_2023": 0,
+          "bonus_2024": 8000,
+          "bonus_stable": false,
+          "employer_confirmation": "First year bonus only, not guaranteed ongoing"
+        }
+      },
+      "debts": {
+        "car_loan": 650,
+        "student_loan": 450,
+        "credit_cards": 90,
+        "total_monthly_debt": 1190
+      },
+      "assets": {
+        "checking": 38000,
+        "savings": 30000,
+        "liquid_assets_total": 68000,
+        "401k": 45000,
+        "recent_deposits": [
+          {
+            "date": "2024-12-20",
+            "amount": 8000,
+            "description": "Year-end bonus",
+            "verification_status": "VERIFIED",
+            "document_reference": "DOC-BONUS-MTG-2025-002-001"
+          },
+          {
+            "date": "2024-11-15",
+            "amount": 9500,
+            "description": "Regular salary",
+            "verification_status": "PENDING",
+            "document_reference": ""
+          }
+        ],
+        "deposit_explanations": "December bonus documented with pay stub.",
+        "reported_reserves_months": 3
+      },
+      "loan": {
+        "program": "CONVENTIONAL",
+        "amount": 350000,
+        "down_payment": 50000,
+        "closing_costs": 8000,
+        "estimated_payment": 2600,
+        "property_type": "Condo",
+        "use": "Primary Residence",
+        "monthly_piti": 2600
+      },
+      "property": {
+        "purchase_price": 400000,
+        "appraised_value": 398000,
+        "condition": "C3 - Average",
+        "type": "Condominium",
+        "required_repairs": 3500,
+        "repair_details": "Minor roof repairs needed, electrical panel update required"
+      },
+      "dti_ratio": 0.3989,
+      "expected_decision": "CONDITIONAL_APPROVAL"
+    },
+    {
+      "case_id": "MTG-2025-003",
+      "name": "Robert Martinez",
+      "ssn": "456-78-9012",
+      "email": "r.martinez@freelance.net",
+      "phone": "555-876-5432",
+      "address": "890 Pine Street, Berkeley, CA 94704",
+      "credit_score": 595,
+      "credit_history": {
+        "bankruptcies": 1,
+        "bankruptcy_details": [
+          {
+            "chapter": "CHAPTER_13",
+            "disposition": "DISCHARGED",
+            "months_since_discharge": 6,
+            "document_reference": "DOC-BANKRUPTCY-MTG-2025-003-001"
+          }
+        ],
+        "foreclosures": 0,
+        "late_payments_12mo": 3,
+        "late_payments_24mo": 7,
+        "collections": [
+          {
+            "type": "medical",
+            "amount": 1200
+          },
+          {
+            "type": "credit_card",
+            "amount": 2300
+          }
+        ],
+        "inquiries_6mo": 8,
+        "oldest_tradeline_years": 4,
+        "total_tradelines": 6,
+        "credit_notes": "Chapter 13 bankruptcy filed 2.5 years ago (discharged 6 months ago). Multiple recent late payments. Two collections totaling $3,500 (medical $1,200, credit card $2,300). High inquiry rate suggests credit seeking behavior."
+      },
+      "employment": {
+        "employer": "Self-Employed (Freelance Consulting)",
+        "position": "Consultant",
+        "years": 2.0,
+        "monthly_income": 7200,
+        "type": "Self-Employed",
+        "employment_gap": "Yes",
+        "gap_explanation": "Multiple gaps due to contract-based freelance work. Income varies significantly month-to-month.",
+        "employment_history": [
+          {
+            "employer": "Self-Employed (Freelance Consulting)",
+            "position": "Consultant",
+            "years": 2.0,
+            "income": 86400
+          },
+          {
+            "employer": "Various Contract Roles",
+            "position": "Contractor",
+            "years": 3.0,
+            "income": 65000
+          }
+        ],
+        "income_details": {
+          "base_salary": 0,
+          "bonus_2023": 0,
+          "bonus_2024": 0,
+          "bonus_stable": false,
+          "tax_return_income_2023": 115200,
+          "tax_return_income_2024": 86400,
+          "income_trend": "Verified self-employment income declined by 25% year over year.",
+          "employer_confirmation": "Tax returns verify qualifying self-employment income of $115,200 in 2023 and $86,400 in 2024, a 25% year-over-year decline."
+        }
+      },
+      "debts": {
+        "car_loan": 550,
+        "credit_cards": 450,
+        "personal_loan": 200,
+        "total_monthly_debt": 1200
+      },
+      "assets": {
+        "checking": 12000,
+        "savings": 10000,
+        "liquid_assets_total": 22000,
+        "401k": 0,
+        "recent_deposits": [
+          {
+            "date": "2024-12-10",
+            "amount": 15000,
+            "description": "Large deposit - source unknown",
+            "verification_status": "PENDING",
+            "document_reference": ""
+          },
+          {
+            "date": "2024-11-05",
+            "amount": 7200,
+            "description": "Client payment",
+            "verification_status": "VERIFIED",
+            "document_reference": "DOC-CLIENT-PAYMENT-MTG-2025-003-001"
+          }
+        ],
+        "deposit_explanations": "Large $15,000 deposit not explained - requires sourcing documentation.",
+        "reported_reserves_months": 0
+      },
+      "loan": {
+        "program": "CONVENTIONAL",
+        "amount": 315000,
+        "down_payment": 35000,
+        "closing_costs": 6000,
+        "estimated_payment": 2400,
+        "property_type": "Single Family",
+        "use": "Primary Residence",
+        "monthly_piti": 2400
+      },
+      "property": {
+        "purchase_price": 350000,
+        "appraised_value": 340000,
+        "condition": "C4 - Fair",
+        "type": "Single Family Home",
+        "required_repairs": 8500,
+        "repair_details": "Foundation cracks requiring structural engineer review. Roof replacement needed. HVAC system non-functional."
+      },
+      "dti_ratio": 0.50,
+      "expected_decision": "DENIED"
+    },
+    {
+      "case_id": "MTG-2025-004",
+      "name": "Jordan Taylor",
+      "ssn": "111-22-3333",
+      "email": "jordan.taylor@example.test",
+      "phone": "(202) 555-0147",
+      "address": "100 Test Avenue, Example City, VA 22000",
+      "credit_score": 735,
+      "credit_history": {
+        "bankruptcies": 0,
+        "foreclosures": 0,
+        "late_payments_12mo": 0,
+        "late_payments_24mo": 0,
+        "collections": [],
+        "inquiries_6mo": 1,
+        "oldest_tradeline_years": 10,
+        "total_tradelines": 8,
+        "credit_notes": "No material derogatory credit history."
+      },
+      "employment": {
+        "employer": "Example Services LLC",
+        "position": "Operations Manager",
+        "years": 2.5,
+        "monthly_income": 0,
+        "type": "W2",
+        "employment_gap": "No",
+        "gap_explanation": "",
+        "employment_history": [
+          {
+            "employer": "Example Services LLC",
+            "position": "Operations Manager",
+            "years": 2.5,
+            "income": 0
+          }
+        ],
+        "income_details": {
+          "base_salary": 0,
+          "bonus_2023": 0,
+          "bonus_2024": 0,
+          "bonus_stable": false,
+          "employer_confirmation": "Current income documentation and employer verification were not provided."
+        }
+      },
+      "debts": {
+        "car_loan": 400,
+        "credit_cards": 100,
+        "total_monthly_debt": 500
+      },
+      "assets": {
+        "checking": 45000,
+        "savings": 35000,
+        "liquid_assets_total": 80000,
+        "401k": 60000,
+        "recent_deposits": [],
+        "deposit_explanations": "No recent deposits requiring explanation.",
+        "reported_reserves_months": 8
+      },
+      "loan": {
+        "program": "CONVENTIONAL",
+        "amount": 300000,
+        "down_payment": 75000,
+        "closing_costs": 7500,
+        "estimated_payment": 2200,
+        "property_type": "Single Family",
+        "use": "Primary Residence",
+        "monthly_piti": 2200
+      },
+      "property": {
+        "purchase_price": 375000,
+        "appraised_value": 380000,
+        "condition": "C2 - Good",
+        "type": "Single Family Home",
+        "required_repairs": 0,
+        "repair_details": "No required repairs."
+      },
+      "dti_ratio": 0,
+      "expected_decision": "PENDING_INFORMATION"
+    },
+    {
+      "case_id": "MTG-2025-005",
+      "name": "Jordan Lee",
+      "ssn": "555-66-7777",
+      "email": "jordan.lee@example.test",
+      "phone": "555-555-0105",
+      "address": "500 Test Avenue, Arlington, VA 22201",
+      "credit_score": 720,
+      "credit_history": {
+        "bankruptcies": 0,
+        "foreclosures": 0,
+        "late_payments_12mo": 0,
+        "late_payments_24mo": 0,
+        "collections": [],
+        "inquiries_6mo": 1,
+        "oldest_tradeline_years": 10,
+        "total_tradelines": 9,
+        "credit_notes": "Synthetic clean payment history."
+      },
+      "employment": {
+        "employer": "Northstar Consulting LLC",
+        "position": "Management Consultant",
+        "years": 4.0,
+        "monthly_income": 10000,
+        "type": "Self-Employed",
+        "employment_gap": "None",
+        "gap_explanation": "N/A",
+        "employment_history": [
+          {
+            "employer": "Northstar Consulting LLC",
+            "position": "Management Consultant",
+            "years": 4.0,
+            "income": 120000
+          }
+        ],
+        "income_details": {
+          "prior_year_income": 132000,
+          "most_recent_year_income": 120000,
+          "income_trend": "Verified self-employment income declining by 9.1% year over year.",
+          "decline_explanation": "The documented decline resulted from completion of a one-time prior-year engagement.",
+          "qualifying_income_treatment": "The verified lower most-recent-year amount of $120,000 was used for qualifying.",
+          "employer_confirmation": "Synthetic CPA verification confirms continued business operations and the lower qualifying income amount."
+        }
+      },
+      "debts": {
+        "car_loan": 900,
+        "student_loan": 400,
+        "credit_cards": 200,
+        "total_monthly_debt": 1500
+      },
+      "assets": {
+        "checking": 80000,
+        "savings": 70000,
+        "liquid_assets_total": 150000,
+        "401k": 90000,
+        "recent_deposits": [],
+        "deposit_explanations": "No deposits require sourcing.",
+        "reported_reserves_months": 15.2
+      },
+      "loan": {
+        "program": "CONVENTIONAL",
+        "amount": 400000,
+        "down_payment": 100000,
+        "closing_costs": 12000,
+        "estimated_payment": 2500,
+        "property_type": "Single Family",
+        "use": "Primary Residence",
+        "monthly_piti": 2500
+      },
+      "property": {
+        "purchase_price": 500000,
+        "appraised_value": 510000,
+        "condition": "C2 - Good",
+        "type": "Single Family Home",
+        "required_repairs": 0,
+        "repair_details": "No repairs required."
+      },
+      "dti_ratio": 0.40,
+      "expected_decision": "APPROVED",
+      "expected_risk_score": 18
+    },
+    {
+      "case_id": "MTG-2025-006",
+      "name": "Morgan Chen",
+      "ssn": "666-77-8888",
+      "email": "morgan.chen@example.test",
+      "phone": "555-555-0106",
+      "address": "600 Test Boulevard, Richmond, VA 23219",
+      "credit_score": 650,
+      "credit_history": {
+        "bankruptcies": 0,
+        "foreclosures": 0,
+        "late_payments_12mo": 0,
+        "late_payments_24mo": 0,
+        "collections": [],
+        "inquiries_6mo": 1,
+        "oldest_tradeline_years": 12,
+        "total_tradelines": 10,
+        "credit_notes": "Synthetic clean payment history with documented compensating factors."
+      },
+      "employment": {
+        "employer": "Blue Ridge Analytics Inc",
+        "position": "Data Engineering Manager",
+        "years": 6.0,
+        "monthly_income": 10000,
+        "type": "W2",
+        "employment_gap": "None",
+        "gap_explanation": "N/A",
+        "employment_history": [
+          {
+            "employer": "Blue Ridge Analytics Inc",
+            "position": "Data Engineering Manager",
+            "years": 6.0,
+            "income": 120000
+          }
+        ],
+        "income_details": {
+          "base_salary": 120000,
+          "bonus_2023": 0,
+          "bonus_2024": 0,
+          "bonus_stable": false,
+          "employer_confirmation": "Synthetic verification confirms stable W-2 employment and annual base salary of $120,000."
+        }
+      },
+      "debts": {
+        "car_loan": 1100,
+        "student_loan": 600,
+        "credit_cards": 300,
+        "total_monthly_debt": 2000
+      },
+      "assets": {
+        "checking": 130000,
+        "savings": 120000,
+        "liquid_assets_total": 250000,
+        "401k": 180000,
+        "recent_deposits": [],
+        "deposit_explanations": "No deposits require sourcing.",
+        "reported_reserves_months": 45.2
+      },
+      "loan": {
+        "program": "CONVENTIONAL",
+        "amount": 375000,
+        "down_payment": 125000,
+        "closing_costs": 12000,
+        "estimated_payment": 2500,
+        "property_type": "Single Family",
+        "use": "Primary Residence",
+        "monthly_piti": 2500
+      },
+      "property": {
+        "purchase_price": 500000,
+        "appraised_value": 510000,
+        "condition": "C2 - Good",
+        "type": "Single Family Home",
+        "required_repairs": 0,
+        "repair_details": "No repairs required."
+      },
+      "policy_exceptions": {
+        "approved_exception_codes": [
+          "BORDERLINE_CREDIT_COMPENSATING_FACTORS",
+          "HIGH_DTI_COMPENSATING_FACTORS"
+        ],
+        "approval_reference": "SYNTHETIC-POLICY-EXCEPTION-MTG-2025-006-001"
+      },
+      "dti_ratio": 0.45,
+      "expected_decision": "APPROVED",
+      "expected_risk_score": 65,
+      "expected_human_review_required": true
+    }
+  ]
+}

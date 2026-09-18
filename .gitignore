@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+config.json
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+policy_vectorstore/
+
+live_test_results/

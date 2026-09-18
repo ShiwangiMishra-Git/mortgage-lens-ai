@@ -1,0 +1,748 @@
+{
+  "latest_review": {
+    "ambiguity_reviews": [],
+    "confirmed_observations": [
+      "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+      "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+      "The borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+      "The borrower has only one late payment in the last 12 months, which raises concerns about their payment behavior.",
+      "The absence of collections is favorable, but the late payment history may require a letter of explanation to mitigate risk.",
+      "Overall, the borrower's profile indicates a medium risk due to the recent late payments, despite the good credit score and lack of major derogatory items.",
+      "The borrower has adequate funds available for the down payment of $50,000 with a total of $68,000 in liquid assets.",
+      "The borrower will have $10,000 remaining after covering the closing costs of $8,000.",
+      "The borrower has 3.8 months of reserves, exceeding the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+    ],
+    "cross_agent_issues": [
+      {
+        "affected_agents": [
+          "asset"
+        ],
+        "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, which is consistent with the finding that sourcing documentation is required for this deposit.",
+        "conflicting_values": [
+          "Pending verification for the $9,500 deposit on 2024-11-15"
+        ],
+        "report_excerpt_id": "ASSET-0028",
+        "required_change": "Clarify that the $9,500 deposit on 2024-11-15 requires sourcing documentation as per the existing finding.",
+        "evidence_id": "E0104",
+        "feedback": "The report should explicitly state that the pending verification for the $9,500 deposit means that sourcing documentation is required.",
+        "evidence_path": "final_findings.1.evidence",
+        "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+        "report_quote": "- The $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding."
+      },
+      {
+        "affected_agents": [
+          "collateral"
+        ],
+        "description": "The property is classified as a condominium and requires project approval, which is currently missing.",
+        "conflicting_values": [
+          "Condominium project approval status is required.",
+          "Condominium project approval status is missing."
+        ],
+        "report_excerpt_id": "COLLATERAL-0035",
+        "required_change": "Include the verified condominium project approval status as required in the findings.",
+        "evidence_id": "E0115",
+        "feedback": "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+        "counterpart_excerpt_id": "CREDIT-0001",
+        "shared_fact": "The property is a condominium.",
+        "evidence_path": "final_findings.2.evidence",
+        "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+        "report_quote": "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+        "counterpart_quote": "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+        "counterpart_agent": "credit"
+      },
+      {
+        "affected_agents": [
+          "collateral"
+        ],
+        "description": "The report indicates that the condominium project approval is required but is currently missing, which contradicts the findings that state it is not required.",
+        "conflicting_values": [
+          "Secure condominium approval or project-review reference is required.",
+          "Secure condominium approval or project-review reference is missing."
+        ],
+        "report_excerpt_id": "COLLATERAL-0038",
+        "required_change": "Clarify the requirement for condominium project approval in the findings.",
+        "evidence_id": "E0115",
+        "feedback": "The lack of project approval could affect the marketability and resale value of the property.",
+        "counterpart_excerpt_id": "CREDIT-0001",
+        "shared_fact": "The property is a condominium.",
+        "evidence_path": "final_findings.2.evidence",
+        "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+        "report_quote": "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+        "counterpart_quote": "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+        "counterpart_agent": "credit"
+      }
+    ],
+    "phase_reviews": [
+      {
+        "phase": "credit",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [
+          "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+          "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+          "The borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+          "The borrower has only one late payment in the last 12 months, which raises concerns about their payment behavior.",
+          "The absence of collections is favorable, but the late payment history may require a letter of explanation to mitigate risk.",
+          "Overall, the borrower's profile indicates a medium risk due to the recent late payments, despite the good credit score and lack of major derogatory items."
+        ],
+        "cross_agent_issues": [],
+        "review_summary": "The credit report indicates a good credit score but raises concerns due to recent late payments. A letter of explanation is required for the recent late payment as per existing findings.",
+        "new_decision_evidence": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "assessment": "CONSISTENT"
+      },
+      {
+        "phase": "income",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The income profile for the borrower shows a stable income from TechStart LLC, with a total of 6.5 years of employment history. However, there are concerns regarding the uncertainty of the bonus structure and the employment gap during the transition from retail to tech. The DTI ratio of 39.89% and housing expense ratio of 27.37% are within acceptable limits for a conventional loan, but the employment history and bonus income uncertainty present risks that need to be considered in the underwriting process.",
+        "new_decision_evidence": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "assessment": "CONSISTENT"
+      },
+      {
+        "phase": "asset",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [
+          "The borrower has adequate funds available for the down payment of $50,000 with a total of $68,000 in liquid assets.",
+          "The borrower will have $10,000 remaining after covering the closing costs of $8,000.",
+          "The borrower has 3.8 months of reserves, exceeding the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+        ],
+        "cross_agent_issues": [
+          {
+            "affected_agents": [
+              "asset"
+            ],
+            "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, which is consistent with the finding that sourcing documentation is required for this deposit.",
+            "conflicting_values": [
+              "Pending verification for the $9,500 deposit on 2024-11-15"
+            ],
+            "report_excerpt_id": "ASSET-0028",
+            "required_change": "Clarify that the $9,500 deposit on 2024-11-15 requires sourcing documentation as per the existing finding.",
+            "evidence_id": "E0104",
+            "feedback": "The report should explicitly state that the pending verification for the $9,500 deposit means that sourcing documentation is required.",
+            "evidence_path": "final_findings.1.evidence",
+            "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+            "report_quote": "- The $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding."
+          }
+        ],
+        "review_summary": "The asset report indicates that the borrower has sufficient liquid assets for the down payment and closing costs, as well as adequate reserves. However, there is an outstanding condition regarding the sourcing of one large deposit that needs to be addressed.",
+        "new_decision_evidence": [
+          {
+            "evidence_id": "E0015",
+            "description": "Provide sourcing documentation for the $9,500 deposit on 2024-11-15 to satisfy the policy requirements regarding large deposits.",
+            "why_before_decision": "This documentation is necessary to confirm the legitimacy of the deposit before making a lending decision."
+          }
+        ],
+        "missing_information": [
+          "Provide sourcing documentation for the $9,500 deposit on 2024-11-15 to satisfy the policy requirements regarding large deposits."
+        ],
+        "closing_conditions": [],
+        "evidence_request_assessments": [
+          {
+            "request_index": 0,
+            "verdict": "PRE_DECISION",
+            "condition_id": "",
+            "reason": "Sourcing documentation for the $9,500 deposit is required to confirm its legitimacy before making a lending decision."
+          }
+        ],
+        "assessment": "MISSING_INFORMATION"
+      },
+      {
+        "phase": "collateral",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [],
+        "review_summary": "The report identifies the need for condominium project approval and notes required repairs. The appraised value and loan amount are consistent with LTV requirements. However, the absence of project approval raises concerns about marketability and compliance. The report correctly states that repairs must be completed prior to closing.",
+        "new_decision_evidence": [
+          {
+            "evidence_id": "E0114",
+            "description": "Verified condominium project approval status is required.",
+            "why_before_decision": "To establish collateral eligibility and ensure compliance with guidelines for condominiums."
+          },
+          {
+            "evidence_id": "E0123",
+            "description": "Secure condominium approval or project-review reference is required.",
+            "why_before_decision": "To support the submitted project status and mitigate risks associated with the condominium's status."
+          }
+        ],
+        "missing_information": [],
+        "closing_conditions": [],
+        "evidence_request_assessments": [
+          {
+            "request_index": 0,
+            "verdict": "EXISTING_CONDITION",
+            "condition_id": "COLLATERAL-I001",
+            "reason": "Verified condominium project approval status is already required as per existing findings."
+          },
+          {
+            "request_index": 1,
+            "verdict": "EXISTING_CONDITION",
+            "condition_id": "COLLATERAL-I001",
+            "reason": "Secure condominium approval or project-review reference is already required as per existing findings."
+          }
+        ],
+        "assessment": "CONSISTENT"
+      },
+      {
+        "phase": "cross_agent",
+        "ambiguity_reviews": [],
+        "confirmed_observations": [],
+        "cross_agent_issues": [
+          {
+            "affected_agents": [
+              "collateral"
+            ],
+            "description": "The property is classified as a condominium and requires project approval, which is currently missing.",
+            "conflicting_values": [
+              "Condominium project approval status is required.",
+              "Condominium project approval status is missing."
+            ],
+            "report_excerpt_id": "COLLATERAL-0035",
+            "required_change": "Include the verified condominium project approval status as required in the findings.",
+            "evidence_id": "E0115",
+            "feedback": "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+            "counterpart_excerpt_id": "CREDIT-0001",
+            "shared_fact": "The property is a condominium.",
+            "evidence_path": "final_findings.2.evidence",
+            "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+            "report_quote": "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+            "counterpart_quote": "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+            "counterpart_agent": "credit"
+          },
+          {
+            "affected_agents": [
+              "collateral"
+            ],
+            "description": "The report indicates that the condominium project approval is required but is currently missing, which contradicts the findings that state it is not required.",
+            "conflicting_values": [
+              "Secure condominium approval or project-review reference is required.",
+              "Secure condominium approval or project-review reference is missing."
+            ],
+            "report_excerpt_id": "COLLATERAL-0038",
+            "required_change": "Clarify the requirement for condominium project approval in the findings.",
+            "evidence_id": "E0115",
+            "feedback": "The lack of project approval could affect the marketability and resale value of the property.",
+            "counterpart_excerpt_id": "CREDIT-0001",
+            "shared_fact": "The property is a condominium.",
+            "evidence_path": "final_findings.2.evidence",
+            "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+            "report_quote": "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+            "counterpart_quote": "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+            "counterpart_agent": "credit"
+          }
+        ],
+        "review_summary": "The review identified issues regarding the missing condominium project approval, which is necessary for compliance with guidelines. The findings need to be updated to reflect the requirement for project approval and its current status.",
+        "new_decision_evidence": [],
+        "missing_information": [],
+        "closing_conditions": [],
+        "assessment": "MATERIAL_ERROR"
+      }
+    ],
+    "correction_assessments": [],
+    "unresolved_review_items": [
+      {
+        "source": "asset",
+        "description": "Provide sourcing documentation for the $9,500 deposit on 2024-11-15 to satisfy the policy requirements regarding large deposits."
+      }
+    ],
+    "validation_errors": [
+      "collateral: Unsupported decision evidence request: Verified condominium project approval status is already required as per existing findings.",
+      "collateral: Unsupported decision evidence request: Secure condominium approval or project-review reference is already required as per existing findings.",
+      "collateral: review each assigned ambiguity exactly once with its owning specialist."
+    ],
+    "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+    "status": "FAILED"
+  },
+  "review_history": [
+    {
+      "ambiguity_reviews": [
+        {
+          "finding_id": "COLLATERAL-A001",
+          "source_agent": "collateral",
+          "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+          "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+          "feedback": "The report indicates that the property requires $3,500 in repairs, which includes minor roof repairs and an electrical panel update. However, the judgment regarding the safety, soundness, and structural impact of these repairs is ambiguous and requires further evidence to determine if they meet the necessary standards for collateral eligibility. Additional documentation or expert assessment may be needed to clarify the implications of these repairs on the property's overall condition and marketability.",
+          "affected_agents": [
+            "collateral"
+          ]
+        }
+      ],
+      "confirmed_observations": [
+        "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+        "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+        "The borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+        "The borrower has only one late payment in the last 12 months.",
+        "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+        "The borrower will have $10,000 remaining after closing costs, indicating sufficient funds remain after fulfilling closing obligations.",
+        "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program.",
+        "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+        "This LTV is within acceptable limits for a conventional loan, which typically allows for a maximum of 95% LTV for primary residences.",
+        "The property is classified as C3, indicating an average condition, and requires $3,500 in repairs, specifically minor roof repairs and an electrical panel update.",
+        "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+        "Given these factors, the property presents a medium collateral risk due to the required repairs and the lack of project approval, which could affect its marketability and resale value."
+      ],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The report states that the $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding, which is consistent with the existing closing condition regarding large deposits requiring sourcing documentation.",
+          "conflicting_values": [
+            "Pending verification for the $9,500 deposit"
+          ],
+          "report_excerpt_id": "ASSET-0028",
+          "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to satisfy policy requirements as per Section 3.3 Large Deposit Requirements.",
+          "evidence_id": "E0103",
+          "feedback": "The report should explicitly state that the pending verification for the November deposit means that complete documentation for all deposits is not yet satisfied.",
+          "evidence_path": "final_findings.1.description",
+          "evidence_value": "\"Large or aggregate deposits require sourcing documentation.\"",
+          "report_quote": "- The $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding."
+        },
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation, while the asset report indicates that this deposit is unverified.",
+          "conflicting_values": [
+            "Pending verification",
+            "Unverified"
+          ],
+          "report_excerpt_id": "ASSET-0028",
+          "required_change": "Clarify the verification status of the $9,500 deposit on 2024-11-15 to ensure consistency across reports.",
+          "evidence_id": "E0015",
+          "feedback": "The report should accurately reflect the verification status of the deposit to avoid confusion.",
+          "counterpart_excerpt_id": "CREDIT-0004",
+          "shared_fact": "The $9,500 deposit on 2024-11-15 is currently pending verification.",
+          "evidence_path": "sanitized_data.assets.recent_deposits.1.verification_status",
+          "evidence_value": "\"PENDING\"",
+          "report_quote": "- The $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding.",
+          "counterpart_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+          "counterpart_agent": "credit"
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "credit",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+            "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+            "The borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+            "The borrower has only one late payment in the last 12 months."
+          ],
+          "cross_agent_issues": [],
+          "review_summary": "The borrower's credit profile shows a good credit score and no major derogatory items, but the recent late payments may require further explanation to mitigate risk.",
+          "new_decision_evidence": [
+            {
+              "evidence_id": "E0092",
+              "description": "Provide the required letter of explanation for the recent late payment.",
+              "why_before_decision": "This explanation is necessary to assess the impact of the late payments on the borrower's creditworthiness before making a lending decision."
+            }
+          ],
+          "missing_information": [],
+          "closing_conditions": [
+            "CREDIT-D001"
+          ],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "income",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The income profile indicates a stable income from the current employer, TechStart LLC, with a base salary of $114,000 and a bonus structure that includes a non-guaranteed bonus for 2024. The borrower has a mixed employment history with 6.5 years of total experience, but only 1.5 years in the current position. The DTI ratio of 39.89% and housing expense ratio of 27.37% are within acceptable limits for a conventional loan. However, the employment history and uncertainty regarding the bonus income raise concerns about long-term income stability. Overall, while the borrower meets the DTI and housing expense ratio requirements, the employment history and bonus income uncertainty present risks that need to be considered in the underwriting process.",
+          "new_decision_evidence": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "asset",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a total of $68,000 in liquid assets, which is sufficient to cover the required down payment of $50,000.",
+            "The borrower will have $10,000 remaining after closing costs, indicating sufficient funds remain after fulfilling closing obligations.",
+            "The borrower has 3.8 months of reserves, which exceeds the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+          ],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "asset"
+              ],
+              "description": "The report states that the $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding, which is consistent with the existing closing condition regarding large deposits requiring sourcing documentation.",
+              "conflicting_values": [
+                "Pending verification for the $9,500 deposit"
+              ],
+              "report_excerpt_id": "ASSET-0028",
+              "required_change": "Clarify that the $9,500 deposit requires sourcing documentation to satisfy policy requirements as per Section 3.3 Large Deposit Requirements.",
+              "evidence_id": "E0103",
+              "feedback": "The report should explicitly state that the pending verification for the November deposit means that complete documentation for all deposits is not yet satisfied.",
+              "evidence_path": "final_findings.1.description",
+              "evidence_value": "\"Large or aggregate deposits require sourcing documentation.\"",
+              "report_quote": "- The $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding."
+            }
+          ],
+          "review_summary": "The asset report indicates adequate down payment and closing cost coverage, as well as sufficient reserves. However, there is an outstanding condition regarding the sourcing of one large deposit that needs to be addressed.",
+          "new_decision_evidence": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "assessment": "MATERIAL_ERROR"
+        },
+        {
+          "phase": "collateral",
+          "ambiguity_reviews": [
+            {
+              "finding_id": "COLLATERAL-A001",
+              "source_agent": "collateral",
+              "outcome": "MATERIAL_EVIDENCE_REQUIRED",
+              "issue_type": "MATERIAL_JUDGMENT_REQUIRED",
+              "feedback": "The report indicates that the property requires $3,500 in repairs, which includes minor roof repairs and an electrical panel update. However, the judgment regarding the safety, soundness, and structural impact of these repairs is ambiguous and requires further evidence to determine if they meet the necessary standards for collateral eligibility. Additional documentation or expert assessment may be needed to clarify the implications of these repairs on the property's overall condition and marketability.",
+              "affected_agents": [
+                "collateral"
+              ]
+            }
+          ],
+          "confirmed_observations": [
+            "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+            "This LTV is within acceptable limits for a conventional loan, which typically allows for a maximum of 95% LTV for primary residences.",
+            "The property is classified as C3, indicating an average condition, and requires $3,500 in repairs, specifically minor roof repairs and an electrical panel update.",
+            "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+            "Given these factors, the property presents a medium collateral risk due to the required repairs and the lack of project approval, which could affect its marketability and resale value."
+          ],
+          "cross_agent_issues": [],
+          "review_summary": "The review identified a need for further evidence regarding the required repairs to assess their impact on the property's safety and marketability. The absence of condominium project approval also presents a significant concern that must be addressed.",
+          "new_decision_evidence": [
+            {
+              "evidence_id": "E0120",
+              "description": "Verified condominium project approval status is required to establish collateral eligibility.",
+              "why_before_decision": "This evidence is necessary to determine if the property meets the guidelines for condominium projects, which is critical for assessing the collateral's marketability."
+            },
+            {
+              "evidence_id": "E0123",
+              "description": "Secure condominium approval or project-review reference is needed to support the submitted project status.",
+              "why_before_decision": "This evidence is essential to confirm compliance with the necessary guidelines for condominiums and to mitigate risks associated with the property's status."
+            }
+          ],
+          "missing_information": [],
+          "closing_conditions": [],
+          "evidence_request_assessments": [
+            {
+              "request_index": 0,
+              "verdict": "EXISTING_CONDITION",
+              "condition_id": "COLLATERAL-I001",
+              "reason": "Verified condominium project approval status is already required as per existing findings."
+            },
+            {
+              "request_index": 1,
+              "verdict": "EXISTING_CONDITION",
+              "condition_id": "COLLATERAL-I001",
+              "reason": "Secure condominium approval or project-review reference is already required as per existing findings."
+            }
+          ],
+          "assessment": "MISSING_INFORMATION"
+        },
+        {
+          "phase": "cross_agent",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "asset"
+              ],
+              "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification and requires sourcing documentation, while the asset report indicates that this deposit is unverified.",
+              "conflicting_values": [
+                "Pending verification",
+                "Unverified"
+              ],
+              "report_excerpt_id": "ASSET-0028",
+              "required_change": "Clarify the verification status of the $9,500 deposit on 2024-11-15 to ensure consistency across reports.",
+              "evidence_id": "E0015",
+              "feedback": "The report should accurately reflect the verification status of the deposit to avoid confusion.",
+              "counterpart_excerpt_id": "CREDIT-0004",
+              "shared_fact": "The $9,500 deposit on 2024-11-15 is currently pending verification.",
+              "evidence_path": "sanitized_data.assets.recent_deposits.1.verification_status",
+              "evidence_value": "\"PENDING\"",
+              "report_quote": "- The $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding.",
+              "counterpart_quote": "However, the borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+              "counterpart_agent": "credit"
+            }
+          ],
+          "review_summary": "The review identified a cross-agent issue regarding the verification status of a recent deposit. Further clarification is needed to ensure consistency in reporting.",
+          "new_decision_evidence": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "assessment": "MATERIAL_ERROR"
+        }
+      ],
+      "correction_assessments": [],
+      "unresolved_review_items": [],
+      "validation_errors": [
+        "collateral: Unsupported decision evidence request: Verified condominium project approval status is already required as per existing findings.",
+        "collateral: Unsupported decision evidence request: Secure condominium approval or project-review reference is already required as per existing findings."
+      ],
+      "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+      "status": "FAILED"
+    },
+    {
+      "ambiguity_reviews": [],
+      "confirmed_observations": [
+        "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+        "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+        "The borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+        "The borrower has only one late payment in the last 12 months, which raises concerns about their payment behavior.",
+        "The absence of collections is favorable, but the late payment history may require a letter of explanation to mitigate risk.",
+        "Overall, the borrower's profile indicates a medium risk due to the recent late payments, despite the good credit score and lack of major derogatory items.",
+        "The borrower has adequate funds available for the down payment of $50,000 with a total of $68,000 in liquid assets.",
+        "The borrower will have $10,000 remaining after covering the closing costs of $8,000.",
+        "The borrower has 3.8 months of reserves, exceeding the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+      ],
+      "cross_agent_issues": [
+        {
+          "affected_agents": [
+            "asset"
+          ],
+          "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, which is consistent with the finding that sourcing documentation is required for this deposit.",
+          "conflicting_values": [
+            "Pending verification for the $9,500 deposit on 2024-11-15"
+          ],
+          "report_excerpt_id": "ASSET-0028",
+          "required_change": "Clarify that the $9,500 deposit on 2024-11-15 requires sourcing documentation as per the existing finding.",
+          "evidence_id": "E0104",
+          "feedback": "The report should explicitly state that the pending verification for the $9,500 deposit means that sourcing documentation is required.",
+          "evidence_path": "final_findings.1.evidence",
+          "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+          "report_quote": "- The $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding."
+        },
+        {
+          "affected_agents": [
+            "collateral"
+          ],
+          "description": "The property is classified as a condominium and requires project approval, which is currently missing.",
+          "conflicting_values": [
+            "Condominium project approval status is required.",
+            "Condominium project approval status is missing."
+          ],
+          "report_excerpt_id": "COLLATERAL-0035",
+          "required_change": "Include the verified condominium project approval status as required in the findings.",
+          "evidence_id": "E0115",
+          "feedback": "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+          "counterpart_excerpt_id": "CREDIT-0001",
+          "shared_fact": "The property is a condominium.",
+          "evidence_path": "final_findings.2.evidence",
+          "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+          "report_quote": "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+          "counterpart_quote": "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+          "counterpart_agent": "credit"
+        },
+        {
+          "affected_agents": [
+            "collateral"
+          ],
+          "description": "The report indicates that the condominium project approval is required but is currently missing, which contradicts the findings that state it is not required.",
+          "conflicting_values": [
+            "Secure condominium approval or project-review reference is required.",
+            "Secure condominium approval or project-review reference is missing."
+          ],
+          "report_excerpt_id": "COLLATERAL-0038",
+          "required_change": "Clarify the requirement for condominium project approval in the findings.",
+          "evidence_id": "E0115",
+          "feedback": "The lack of project approval could affect the marketability and resale value of the property.",
+          "counterpart_excerpt_id": "CREDIT-0001",
+          "shared_fact": "The property is a condominium.",
+          "evidence_path": "final_findings.2.evidence",
+          "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+          "report_quote": "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+          "counterpart_quote": "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+          "counterpart_agent": "credit"
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "credit",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+            "The borrower has no bankruptcies or foreclosures, which is a positive indicator of creditworthiness.",
+            "The borrower has a history of two late payments within the last 24 months, with one occurring 10 months ago due to a processing error and another 18 months ago during a job transition.",
+            "The borrower has only one late payment in the last 12 months, which raises concerns about their payment behavior.",
+            "The absence of collections is favorable, but the late payment history may require a letter of explanation to mitigate risk.",
+            "Overall, the borrower's profile indicates a medium risk due to the recent late payments, despite the good credit score and lack of major derogatory items."
+          ],
+          "cross_agent_issues": [],
+          "review_summary": "The credit report indicates a good credit score but raises concerns due to recent late payments. A letter of explanation is required for the recent late payment as per existing findings.",
+          "new_decision_evidence": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "income",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The income profile for the borrower shows a stable income from TechStart LLC, with a total of 6.5 years of employment history. However, there are concerns regarding the uncertainty of the bonus structure and the employment gap during the transition from retail to tech. The DTI ratio of 39.89% and housing expense ratio of 27.37% are within acceptable limits for a conventional loan, but the employment history and bonus income uncertainty present risks that need to be considered in the underwriting process.",
+          "new_decision_evidence": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "asset",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [
+            "The borrower has adequate funds available for the down payment of $50,000 with a total of $68,000 in liquid assets.",
+            "The borrower will have $10,000 remaining after covering the closing costs of $8,000.",
+            "The borrower has 3.8 months of reserves, exceeding the required 2 months of PITI reserves for a primary residence under a conventional loan program."
+          ],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "asset"
+              ],
+              "description": "The report states that the $9,500 deposit on 2024-11-15 is pending verification, which is consistent with the finding that sourcing documentation is required for this deposit.",
+              "conflicting_values": [
+                "Pending verification for the $9,500 deposit on 2024-11-15"
+              ],
+              "report_excerpt_id": "ASSET-0028",
+              "required_change": "Clarify that the $9,500 deposit on 2024-11-15 requires sourcing documentation as per the existing finding.",
+              "evidence_id": "E0104",
+              "feedback": "The report should explicitly state that the pending verification for the $9,500 deposit means that sourcing documentation is required.",
+              "evidence_path": "final_findings.1.evidence",
+              "evidence_value": "\"unverified_deposits=[{\\\"date\\\": \\\"2024-11-15\\\", \\\"amount\\\": 9500}]\"",
+              "report_quote": "- The $9,500 deposit on 2024-11-15 is currently pending verification, and sourcing documentation is outstanding."
+            }
+          ],
+          "review_summary": "The asset report indicates that the borrower has sufficient liquid assets for the down payment and closing costs, as well as adequate reserves. However, there is an outstanding condition regarding the sourcing of one large deposit that needs to be addressed.",
+          "new_decision_evidence": [
+            {
+              "evidence_id": "E0015",
+              "description": "Provide sourcing documentation for the $9,500 deposit on 2024-11-15 to satisfy the policy requirements regarding large deposits.",
+              "why_before_decision": "This documentation is necessary to confirm the legitimacy of the deposit before making a lending decision."
+            }
+          ],
+          "missing_information": [
+            "Provide sourcing documentation for the $9,500 deposit on 2024-11-15 to satisfy the policy requirements regarding large deposits."
+          ],
+          "closing_conditions": [],
+          "evidence_request_assessments": [
+            {
+              "request_index": 0,
+              "verdict": "PRE_DECISION",
+              "condition_id": "",
+              "reason": "Sourcing documentation for the $9,500 deposit is required to confirm its legitimacy before making a lending decision."
+            }
+          ],
+          "assessment": "MISSING_INFORMATION"
+        },
+        {
+          "phase": "collateral",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [],
+          "review_summary": "The report identifies the need for condominium project approval and notes required repairs. The appraised value and loan amount are consistent with LTV requirements. However, the absence of project approval raises concerns about marketability and compliance. The report correctly states that repairs must be completed prior to closing.",
+          "new_decision_evidence": [
+            {
+              "evidence_id": "E0114",
+              "description": "Verified condominium project approval status is required.",
+              "why_before_decision": "To establish collateral eligibility and ensure compliance with guidelines for condominiums."
+            },
+            {
+              "evidence_id": "E0123",
+              "description": "Secure condominium approval or project-review reference is required.",
+              "why_before_decision": "To support the submitted project status and mitigate risks associated with the condominium's status."
+            }
+          ],
+          "missing_information": [],
+          "closing_conditions": [],
+          "evidence_request_assessments": [
+            {
+              "request_index": 0,
+              "verdict": "EXISTING_CONDITION",
+              "condition_id": "COLLATERAL-I001",
+              "reason": "Verified condominium project approval status is already required as per existing findings."
+            },
+            {
+              "request_index": 1,
+              "verdict": "EXISTING_CONDITION",
+              "condition_id": "COLLATERAL-I001",
+              "reason": "Secure condominium approval or project-review reference is already required as per existing findings."
+            }
+          ],
+          "assessment": "CONSISTENT"
+        },
+        {
+          "phase": "cross_agent",
+          "ambiguity_reviews": [],
+          "confirmed_observations": [],
+          "cross_agent_issues": [
+            {
+              "affected_agents": [
+                "collateral"
+              ],
+              "description": "The property is classified as a condominium and requires project approval, which is currently missing.",
+              "conflicting_values": [
+                "Condominium project approval status is required.",
+                "Condominium project approval status is missing."
+              ],
+              "report_excerpt_id": "COLLATERAL-0035",
+              "required_change": "Include the verified condominium project approval status as required in the findings.",
+              "evidence_id": "E0115",
+              "feedback": "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+              "counterpart_excerpt_id": "CREDIT-0001",
+              "shared_fact": "The property is a condominium.",
+              "evidence_path": "final_findings.2.evidence",
+              "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+              "report_quote": "The property under review is a condominium with an appraised value of $398,000 and a loan amount of $350,000, resulting in an LTV ratio of 87.94%.",
+              "counterpart_quote": "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+              "counterpart_agent": "credit"
+            },
+            {
+              "affected_agents": [
+                "collateral"
+              ],
+              "description": "The report indicates that the condominium project approval is required but is currently missing, which contradicts the findings that state it is not required.",
+              "conflicting_values": [
+                "Secure condominium approval or project-review reference is required.",
+                "Secure condominium approval or project-review reference is missing."
+              ],
+              "report_excerpt_id": "COLLATERAL-0038",
+              "required_change": "Clarify the requirement for condominium project approval in the findings.",
+              "evidence_id": "E0115",
+              "feedback": "The lack of project approval could affect the marketability and resale value of the property.",
+              "counterpart_excerpt_id": "CREDIT-0001",
+              "shared_fact": "The property is a condominium.",
+              "evidence_path": "final_findings.2.evidence",
+              "evidence_value": "\"property.type=Condominium; condo_project_status=missing\"",
+              "report_quote": "The absence of a condo project approval raises concerns regarding the marketability and compliance of the property with the necessary guidelines for condominiums.",
+              "counterpart_quote": "The borrower has a credit score of 680, which falls within the 'Good' tier according to the provided assessment.",
+              "counterpart_agent": "credit"
+            }
+          ],
+          "review_summary": "The review identified issues regarding the missing condominium project approval, which is necessary for compliance with guidelines. The findings need to be updated to reflect the requirement for project approval and its current status.",
+          "new_decision_evidence": [],
+          "missing_information": [],
+          "closing_conditions": [],
+          "assessment": "MATERIAL_ERROR"
+        }
+      ],
+      "correction_assessments": [],
+      "unresolved_review_items": [
+        {
+          "source": "asset",
+          "description": "Provide sourcing documentation for the $9,500 deposit on 2024-11-15 to satisfy the policy requirements regarding large deposits."
+        }
+      ],
+      "validation_errors": [
+        "collateral: Unsupported decision evidence request: Verified condominium project approval status is already required as per existing findings.",
+        "collateral: Unsupported decision evidence request: Secure condominium approval or project-review reference is already required as per existing findings.",
+        "collateral: review each assigned ambiguity exactly once with its owning specialist."
+      ],
+      "review_summary": "Critic response failed evidence validation. Unsupported correction requests cannot trigger specialist retries; see validation_errors.",
+      "status": "FAILED"
+    }
+  ]
+}
