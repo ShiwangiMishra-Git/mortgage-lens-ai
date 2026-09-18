@@ -10,9 +10,12 @@ app_file: app.py
 pinned: false
 ---
 
-# Project 3 — Mortgage Underwriting
+# MortgageLens AI
 
-A standalone Gradio application refactored from the JHU Project 3 notebook.
+[Live demo](https://huggingface.co/spaces/shivMi/mortgage-lens-ai) · [Source code](https://github.com/ShiwangiMishra-Git/mortgage-lens-ai)
+
+A mortgage underwriting decision-support application built with LangGraph and Gradio,
+developed from the JHU Project 3 notebook.
 It runs the actual LangGraph human-in-the-loop workflow: credit, income,
 asset and collateral specialists, deterministic finding validation and risk
 scoring, mandatory Critic review of every specialist report, evidence collection,
@@ -44,7 +47,7 @@ and [Spaces configuration reference](https://huggingface.co/docs/hub/spaces-conf
 ## Run locally
 
 ```bash
-python3.11 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 export OPENAI_API_KEY='your-key'
