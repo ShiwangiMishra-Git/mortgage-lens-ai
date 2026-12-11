@@ -83,6 +83,8 @@ Critic prompts.
   Invalid submissions keep the case paused. Exhausted specialist or Critic retries
   route to an underwriter without an AI recommendation.
 
+Read the [full design deep dives](docs/HLD.md#5-deep-dives).
+
 ### Evals
 
 Offline tests cover policy rules, Critic regressions, and evidence and sign-off
