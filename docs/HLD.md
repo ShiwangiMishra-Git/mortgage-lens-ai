@@ -1,6 +1,6 @@
 # MortgageLens AI high-level design
 
-MortgageLens AI helps a reviewer evaluate a synthetic mortgage application, resolve missing evidence, and record a decision with a case memo. Gradio provides the review workspace, and LangGraph coordinates the underwriting workflow. This design follows [Hello Interview’s Agentic System Design Delivery Framework](https://www.hellointerview.com/learn/agentic-system-design/in-a-hurry/delivery).
+MortgageLens AI helps a reviewer evaluate a synthetic mortgage application, resolve missing evidence, and record a decision with a case memo. Gradio provides the review workspace, and LangGraph coordinates the underwriting workflow.
 
 ## 1. Requirements
 

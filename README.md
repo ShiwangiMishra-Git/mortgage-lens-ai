@@ -11,8 +11,7 @@ The original notebook and mock UI are not needed at runtime.
 
 ## High-level architecture and workflow
 
-The architecture follows Hello Interview's agentic system design framework.
-[System design](docs/HLD.md) · [Architecture pillars](docs/HLD.md#architecture-pillars) · [Event sequence](docs/HLD.md#event-sequence) · [Hello Interview framework](https://www.hellointerview.com/learn/agentic-system-design/in-a-hurry/delivery)
+[System design](docs/HLD.md) · [Architecture pillars](docs/HLD.md#architecture-pillars) · [Event sequence](docs/HLD.md#event-sequence)
 
 ### Requirements
 
