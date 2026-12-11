@@ -217,6 +217,8 @@ model/retriever for straight-through approval, evidence resumption, invalid
 review/retry, finalization and session isolation. They do not call paid APIs.
 A live provider end-to-end run is still required after configuring the Space.
 
+See the [demo timing report](docs/demo-timing-report.md) for benchmark results and recommendations.
+
 ## Scope and session lifetime
 
 This is an educational prototype for synthetic data. Human review is a UI role,
