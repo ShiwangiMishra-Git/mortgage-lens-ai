@@ -22,6 +22,32 @@ scoring, mandatory Critic review of every specialist report, evidence collection
 and human review.
 The original notebook and mock UI are not needed at runtime.
 
+## High-level architecture and workflow
+
+```mermaid
+flowchart TD
+    Intake["Gradio workspace<br/>Select or edit a synthetic application"] --> Validate["Validate and sanitize application"]
+    Validate --> Coordinator["LangGraph coordinator"]
+    Coordinator --> Specialists["Specialist analysis<br/>Credit, income, assets, and collateral"]
+    Specialists --> Findings["Deterministic finding validation"]
+    Findings --> Critic["Mandatory Critic review<br/>Individual reports and cross-agent consistency"]
+    Critic -->|Corrections needed| Specialists
+    Critic -->|Policy evidence needed| Evidence["Pause for additional evidence<br/>Validate the submission"]
+    Evidence -->|Rerun affected specialists| Specialists
+    Critic -->|Passed and findings resolved| Decision["Decision Agent<br/>Recommendation, risk score, and draft memo"]
+    Critic -->|Escalation without recommendation| Human["Pause for underwriter decision<br/>Validate decision, rationale, and conditions"]
+    Decision -->|Sign-off required| Human
+    Decision -->|Sign-off waived by settings and policy| Finalize["Finalize case<br/>Show outcome, decision memo, and audit trail in Gradio"]
+    Human -->|Validated decision| Finalize
+```
+
+The bundled policy PDF is indexed in Chroma using OpenAI embeddings. Specialists
+and the Critic retrieve relevant policy excerpts and use an OpenAI-compatible
+chat model. LangGraph keeps an in-memory checkpoint per session so a case can
+resume after evidence submission or underwriter review. The UI requires underwriter
+sign-off by default. Invalid submissions keep the case paused, and exhausted
+specialist or Critic retries route to an underwriter.
+
 ## Deploy to Hugging Face Spaces
 
 1. Create a **Gradio** Space (CPU hardware is sufficient; model inference is remote).
