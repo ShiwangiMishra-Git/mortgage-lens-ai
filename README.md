@@ -1,3 +1,118 @@
+# MortgageLens AI
+
+[Live demo](https://huggingface.co/spaces/shivMi/mortgage-lens-ai) · [Source code](https://github.com/ShiwangiMishra-Git/mortgage-lens-ai)
+
+A mortgage underwriting decision-support application built with LangGraph and Gradio.
+It runs the actual LangGraph human-in-the-loop workflow: credit, income,
+asset and collateral specialists, deterministic finding validation and risk
+scoring, mandatory Critic review of every specialist report, evidence collection,
+and human review.
+The original notebook and mock UI are not needed at runtime.
+
+## High-level architecture and workflow
+
+The architecture follows Hello Interview's agentic system design framework.
+[System design](docs/HLD.md) · [Architecture pillars](docs/HLD.md#architecture-pillars) · [Event sequence](docs/HLD.md#event-sequence) · [Hello Interview framework](https://www.hellointerview.com/learn/agentic-system-design/in-a-hurry/delivery)
+
+### Requirements
+
+Review a synthetic mortgage application against the bundled policy, surface
+findings and blocking evidence gaps, and produce an explainable recommendation
+and decision memo. The workflow redacts direct identifiers, records review events,
+and requires underwriter sign-off by default.
+
+### Core entities
+
+- **Application and workflow run** hold the sanitized case data and session state.
+- **Specialist report and validated finding** capture domain analysis, supporting
+  evidence, and the findings that drive the decision rules.
+- **Evidence request and underwriter decision** record the two kinds of human
+  input. The run tracks the AI recommendation and the final outcome separately.
+
+### System interface
+
+In the browser, users start a run from application JSON, submit a requested evidence
+packet with document reference IDs, or submit a decision with rationale and any
+conditions. The workspace shows the current status, findings, memo, and audit trail.
+
+### High-level design
+
+```mermaid
+flowchart TD
+    Client["Browser client (Gradio)"] -->|Submit application| Server
+    subgraph Backend["Application server (one Python process)"]
+        Server["Case service<br/>Validate and sanitize input"] -->|Start or resume case| Orchestrator
+        subgraph Workflow["Workflow boundary"]
+            Orchestrator["Workflow orchestrator (LangGraph)"] --> Specialists["Specialist analysis<br/>Credit, income, assets, and collateral"]
+            Specialists --> Quality["Validation and quality gate<br/>Deterministic rules and Critic review"]
+            Quality -->|Corrections needed| Specialists
+            Quality -->|More evidence needed| Evidence["Pause for evidence<br/>Validate reviewer submission"]
+            Evidence -->|Rerun affected specialists| Specialists
+            Quality -->|Critic passed and no blocking evidence gaps| Decision["Decision engine<br/>Recommendation and risk score"]
+            Quality -->|Escalate case for manual review| Human["Human review<br/>Validate underwriter decision"]
+            Decision -->|Sign-off required| Human
+            Decision -->|Settings and policy permit| Finalize["Finalize case"]
+            Human -->|Validated decision| Finalize
+        end
+    end
+    Finalize --> Outcome["Case outcome<br/>Decision memo and audit trail"]
+
+    classDef access fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef workflow fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+    classDef validation fill:#dcfce7,stroke:#15803d,color:#14532d
+    class Client,Server,Outcome access
+    class Orchestrator,Specialists,Decision,Finalize workflow
+    class Quality validation
+    style Backend fill:transparent,stroke:#64748b,stroke-width:2px
+    style Workflow fill:transparent,stroke:#7c3aed,stroke-width:2px
+```
+
+The application server starts or resumes the workflow. LangGraph returns a pending
+request when it needs evidence or sign-off, and the reviewer responds through the
+browser client. The workflow state store holds the pending request. A retrieval
+layer supplies policy passages from the in-memory Chroma index for specialist and
+Critic prompts.
+
+### Deep dives
+
+- **Decision authority.** Deterministic rules validate findings, set the recommendation,
+  and score risk. The model drafts the memo narrative, which the app validates
+  against the recorded decision and findings. After two failed attempts, the
+  app uses a fixed fallback narrative.
+- **Review and recovery.** The Critic checks individual reports and cross-report
+  consistency. Valid corrections or accepted evidence rerun the affected specialists.
+  Invalid submissions keep the case paused. Exhausted specialist or Critic retries
+  route to an underwriter without an AI recommendation.
+
+### Evals
+
+Offline tests cover policy rules, Critic regressions, and evidence and sign-off
+flows through the real graph with stubbed model and retrieval responses. The
+synthetic Case 2 smoke test checks the live provider path through a conditional
+recommendation and underwriter handoff. See [validation](#validation) and
+[real-provider Case 2 verification](#real-provider-case-2-verification).
+
+## Deploy to Hugging Face Spaces
+
+1. Create a **Gradio** Space (CPU hardware is sufficient; model inference is remote).
+2. Upload the **contents of this folder** to the Space repository root. Include
+   `app.py`, `requirements.txt`, `underwriting/`, `data/`, and `assets/`. Keep a
+   `README.md` in the Space repository with the YAML configuration below at the top.
+3. Under **Settings → Variables and secrets**, add the secret `OPENAI_API_KEY`.
+4. Optional variables:
+   - `OPENAI_MODEL`: default `gpt-4o-mini`.
+   - `OPENAI_EMBEDDING_MODEL`: default `text-embedding-3-small`.
+   - `OPENAI_BASE_URL`: custom OpenAI-compatible endpoint, including `/v1`.
+     The legacy `OPENAI_API_BASE` name also works. For the course proxy use
+     `https://aibe.mygreatlearning.com/openai/v1` with a compatible course key.
+5. Wait for the build, open the App tab, choose a synthetic case and click
+   **Run AI analysis**. Both chat and embedding APIs must be supported by
+   your provider. The first run embeds the bundled policy PDF and takes longer.
+
+<details>
+<summary>Hugging Face Space README configuration</summary>
+
+```yaml
 ---
 title: MortgageLens AI
 emoji: 🏠
@@ -9,60 +124,9 @@ python_version: '3.13'
 app_file: app.py
 pinned: false
 ---
-
-# MortgageLens AI
-
-[Live demo](https://huggingface.co/spaces/shivMi/mortgage-lens-ai) · [Source code](https://github.com/ShiwangiMishra-Git/mortgage-lens-ai)
-
-A mortgage underwriting decision-support application built with LangGraph and Gradio,
-developed from the JHU Project 3 notebook.
-It runs the actual LangGraph human-in-the-loop workflow: credit, income,
-asset and collateral specialists, deterministic finding validation and risk
-scoring, mandatory Critic review of every specialist report, evidence collection,
-and human review.
-The original notebook and mock UI are not needed at runtime.
-
-## High-level architecture and workflow
-
-```mermaid
-flowchart TD
-    Intake["Gradio workspace<br/>Select or edit a synthetic application"] --> Validate["Validate and sanitize application"]
-    Validate --> Coordinator["LangGraph coordinator"]
-    Coordinator --> Specialists["Specialist analysis<br/>Credit, income, assets, and collateral"]
-    Specialists --> Findings["Deterministic finding validation"]
-    Findings --> Critic["Mandatory Critic review<br/>Individual reports and cross-agent consistency"]
-    Critic -->|Corrections needed| Specialists
-    Critic -->|Policy evidence needed| Evidence["Pause for additional evidence<br/>Validate the submission"]
-    Evidence -->|Rerun affected specialists| Specialists
-    Critic -->|Passed and findings resolved| Decision["Decision Agent<br/>Recommendation, risk score, and draft memo"]
-    Critic -->|Escalation without recommendation| Human["Pause for underwriter decision<br/>Validate decision, rationale, and conditions"]
-    Decision -->|Sign-off required| Human
-    Decision -->|Sign-off waived by settings and policy| Finalize["Finalize case<br/>Show outcome, decision memo, and audit trail in Gradio"]
-    Human -->|Validated decision| Finalize
 ```
 
-The bundled policy PDF is indexed in Chroma using OpenAI embeddings. Specialists
-and the Critic retrieve relevant policy excerpts and use an OpenAI-compatible
-chat model. LangGraph keeps an in-memory checkpoint per session so a case can
-resume after evidence submission or underwriter review. The UI requires underwriter
-sign-off by default. Invalid submissions keep the case paused, and exhausted
-specialist or Critic retries route to an underwriter.
-
-## Deploy to Hugging Face Spaces
-
-1. Create a **Gradio** Space (CPU hardware is sufficient; model inference is remote).
-2. Upload the **contents of this folder** to the Space repository root. Include
-   `app.py`, `requirements.txt`, this README, `underwriting/`, `data/`, and `assets/`.
-3. Under **Settings → Variables and secrets**, add the secret `OPENAI_API_KEY`.
-4. Optional variables:
-   - `OPENAI_MODEL`: default `gpt-4o-mini`.
-   - `OPENAI_EMBEDDING_MODEL`: default `text-embedding-3-small`.
-   - `OPENAI_BASE_URL`: custom OpenAI-compatible endpoint, including `/v1`.
-     The legacy `OPENAI_API_BASE` name also works. For the course proxy use
-     `https://aibe.mygreatlearning.com/openai/v1` with a compatible course key.
-5. Wait for the build, open the App tab, choose a synthetic case and click
-   **Run AI analysis**. Both chat and embedding APIs must be supported by
-   your provider. The first run embeds the bundled policy PDF and takes longer.
+</details>
 
 The UI starts without a key and displays setup instructions. Actual analysis
 requires the secret and incurs API usage. Tavily is not required.
